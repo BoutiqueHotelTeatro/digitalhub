@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Hotel Teatro — Digital Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fbf8f1',
+                            100: '#f5eedc',
+                            400: '#e2be6b',
+                            500: '#c9a24b',
+                            600: '#b08936',
+                            700: '#8e6c28',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand / Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-neutral-950 border border-amber-500/40 flex items-center justify-center p-1 shadow-md shadow-amber-500/10 overflow-hidden">
+                    <img id="navLogoImg" src="BHT_Gold_400x-100-removebg-preview.jpg" alt="Logótipo Boutique Hotel Teatro" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <span class="hidden font-display font-bold text-xs text-amber-400">BHT</span>
+                </div>
+                <span class="font-display font-bold text-base sm:text-lg tracking-tight hidden sm:inline-block">Boutique Hotel Teatro</span>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Change Logo Trigger -->
+                <label for="logoFileInput" title="Carregar novo logótipo" class="cursor-pointer p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-2 text-sm font-medium">
+                    <i data-lucide="image-plus" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+                    <span class="hidden md:inline">Logótipo</span>
+                    <input type="file" id="logoFileInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                </label>
+
+                <!-- Export JSON/HTML Modal Trigger -->
+                <button onclick="openExportModal()" title="Exportar configuração" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-2 text-sm font-medium">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span class="hidden md:inline">Exportar</span>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button id="themeToggle" onclick="toggleTheme()" aria-label="Alternar tema" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+                </button>
+
+                <!-- Add Project Button -->
+                <button onclick="openProjectModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 active:scale-[0.98] text-white font-medium text-sm shadow-sm shadow-amber-600/20 transition-all flex items-center gap-2">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Adicionar Projeto</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Brand Header -->
+    <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6 w-full">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-amber-500/20 shadow-sm relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/10 dark:bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-yellow-600/10 dark:bg-yellow-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative flex flex-col sm:flex-row items-center gap-6">
+                <!-- Official Gold Crest Logo -->
+                <div class="relative shrink-0 group">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-neutral-950 p-2 border border-amber-500/40 shadow-xl shadow-black/20 flex items-center justify-center overflow-hidden">
+                        <img id="heroLogoImg" src="BHT_Gold_400x-100-removebg-preview.jpg" alt="Logótipo Boutique Hotel Teatro" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('heroLogoFallback').classList.remove('hidden');">
+                        <div id="heroLogoFallback" class="hidden flex flex-col items-center justify-center text-center select-none">
+                            <span class="text-[8px] tracking-[0.2em] text-amber-300/90 uppercase font-semibold">Boutique</span>
+                            <span class="font-display font-extrabold text-2xl bg-gradient-to-b from-amber-200 via-amber-400 to-yellow-600 bg-clip-text text-transparent leading-none my-0.5">TH</span>
+                            <span class="text-[7px] tracking-[0.15em] text-amber-300/90 uppercase font-semibold">Hotel Teatro</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brand Title -->
+                <div class="text-center sm:text-left">
+                    <span class="inline-block px-3 py-1 mb-2.5 text-xs font-semibold tracking-wide uppercase rounded-full bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 border border-amber-200/70 dark:border-amber-500/25">
+                        Sites &amp; Web Apps
+                    </span>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
+                        Boutique Hotel Teatro - Digital Hub
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Projects Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 flex-1 w-full">
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-20 px-4">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-4 text-amber-500">
+                <i data-lucide="folder-plus" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">Nenhum projeto encontrado</h3>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Adicione um novo site ou uma nova aplicação web para começar.</p>
+            <button onclick="openProjectModal()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-medium transition-colors">
+                Adicionar Projeto
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-950 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <p>© <span id="year"></span> Boutique Hotel Teatro - Digital Hub — Todos os direitos reservados.</p>
+            <div class="flex items-center gap-4">
+                <button onclick="resetDemoData()" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors underline decoration-dotted">
+                    Restaurar projetos de demonstração
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal: Adicionar / Editar Projeto -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <h2 id="modalTitle" class="font-display font-bold text-lg text-slate-900 dark:text-white">Novo Projeto</h2>
+                <button onclick="closeProjectModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="projectForm" onsubmit="saveProject(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+                <input type="hidden" id="projectId">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Título do Projeto *</label>
+                    <input type="text" id="projTitle" required placeholder="Ex. Motor de Reservas Oficial" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Categoria *</label>
+                        <select id="projCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
+                            <option value="Web App">Web App</option>
+                            <option value="Sites Web">Sites Web</option>
+                            <option value="Ferramenta">Ferramenta</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Tema de Pré-visualização</label>
+                        <select id="projTheme" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
+                            <option value="amber">Ouro &amp; Âmbar (Boutique)</option>
+                            <option value="indigo">Índigo &amp; Violeta (Painel)</option>
+                            <option value="emerald">Esmeralda &amp; Teal (Analítica)</option>
+                            <option value="sky">Céu &amp; Azul (SaaS / Ferramenta)</option>
+                            <option value="rose">Rosa &amp; Fúcsia (Hotelaria / Média)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">URL do Site / Web App *</label>
+                    <input type="url" id="projUrl" required placeholder="https://boutiquehotelteatro.pt" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Descrição Breve *</label>
+                    <textarea id="projDesc" rows="2" required placeholder="Descreva em poucas palavras o que faz o site ou a aplicação web..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Etiquetas / Tecnologias (separadas por vírgula)</label>
+                    <input type="text" id="projTags" placeholder="Hotelaria, Reservas, Web App" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">URL da Imagem de Pré-visualização (Opcional)</label>
+                    <input type="url" id="projImage" placeholder="Deixe em branco para gerar uma pré-visualização UI automática" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
+                </div>
+                <div class="pt-3 flex items-center justify-end gap-3 border-t border-slate-100 dark:border-slate-800">
+                    <button type="button" onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Cancelar</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold shadow-sm transition-colors">Guardar Projeto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Exportar Configuração -->
+    <div id="exportModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">Exportar Projetos</h2>
+                <button onclick="closeExportModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Copie a configuração JSON dos seus projetos como cópia de segurança ou transfira o ficheiro HTML completo pronto para publicar online.
+                </p>
+                <textarea id="exportJsonArea" readonly rows="8" class="w-full p-3.5 rounded-xl bg-slate-950 text-amber-400 font-mono text-xs border border-slate-800 outline-none"></textarea>
+                <div class="flex flex-wrap items-center justify-end gap-3">
+                    <button onclick="copyExportJson()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-medium transition-colors flex items-center gap-2">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Copiar JSON</span>
+                    </button>
+                    <button onclick="downloadStandaloneHtml()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold transition-colors flex items-center gap-2">
+                        <i data-lucide="file-code" class="w-4 h-4"></i>
+                        <span>Transferir HTML Atualizado</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+            <span id="toastMessage">Operação concluída</span>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_PROJECTS = [
+            {
+                id: 'proj-1',
+                title: 'Boutique Hotel Teatro — Site Oficial',
+                category: 'Sites Web',
+                url: 'https://boutiquehotelteatro.example.pt',
+                description: 'Site oficial da unidade hoteleira com apresentação das suítes, galeria fotográfica imersiva e motor de reservas diretas.',
+                tags: ['Hotelaria', 'Reservas', 'Luxury UI'],
+                theme: 'amber',
+                image: ''
+            },
+            {
+                id: 'proj-2',
+                title: 'Digital Concierge & Guest App',
+                category: 'Web App',
+                url: 'https://concierge.boutiquehotelteatro.example.pt',
+                description: 'Aplicação web dedicada aos hóspedes para check-in digital, serviço de quartos, reserva de experiências locais e assistência imediata.',
+                tags: ['PWA', 'Experiência do Hóspede', 'Mobile First'],
+                theme: 'indigo',
+                image: ''
+            },
+            {
+                id: 'proj-3',
+                title: 'Painel de Receitas & Ocupação',
+                category: 'Web App',
+                url: 'https://analytics.boutiquehotelteatro.example.pt',
+                description: 'Painel de controlo interno para monitorizar a taxa de ocupação, tarifas dinâmicas e o desempenho dos canais de reserva.',
+                tags: ['Analítica', 'Dashboard', 'KPI'],
+                theme: 'emerald',
+                image: ''
+            }
+        ];
+
+        const STORAGE_KEY = 'bht_digital_hub_projects_v1';
+        const THEME_KEY = 'bht_digital_hub_theme_v1';
+        const LOGO_KEY = 'bht_digital_hub_logo_v1';
+
+        let projects = [];
+        let livePreviewIds = new Set();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            initTheme();
+            initSavedLogo();
+            loadProjects();
+            renderProjects();
+        });
+
+        function initSavedLogo() {
+            const savedLogo = localStorage.getItem(LOGO_KEY);
+            if (savedLogo) applyLogoSrc(savedLogo);
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                try { localStorage.setItem(LOGO_KEY, dataUrl); } catch (err) {}
+                applyLogoSrc(dataUrl);
+                showToast('Logótipo atualizado com sucesso');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyLogoSrc(src) {
+            const heroImg = document.getElementById('heroLogoImg');
+            const navImg = document.getElementById('navLogoImg');
+            const heroFallback = document.getElementById('heroLogoFallback');
+            if (heroImg) { heroImg.src = src; heroImg.style.display = 'block'; }
+            if (navImg) {
+                navImg.src = src;
+                navImg.style.display = 'block';
+                if (navImg.nextElementSibling) navImg.nextElementSibling.classList.add('hidden');
+            }
+            if (heroFallback) heroFallback.classList.add('hidden');
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem(THEME_KEY);
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+            lucide.createIcons();
+        }
+
+        function loadProjects() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                projects = raw ? JSON.parse(raw) : [...DEFAULT_PROJECTS];
+            } catch (e) {
+                projects = [...DEFAULT_PROJECTS];
+            }
+        }
+
+        function persistProjects() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+        }
+
+        function resetDemoData() {
+            projects = [...DEFAULT_PROJECTS];
+            livePreviewIds.clear();
+            persistProjects();
+            renderProjects();
+            showToast('Projetos de demonstração restaurados');
+        }
+
+        function toggleLivePreview(id) {
+            if (livePreviewIds.has(id)) livePreviewIds.delete(id);
+            else livePreviewIds.add(id);
+            renderProjects();
+        }
+
+        function generateMockupHTML(project) {
+            const palettes = {
+                indigo: { bg: 'from-indigo-500/15 via-violet-500/10 to-purple-500/15', accent: 'bg-indigo-600', pill: 'bg-indigo-500/20 text-indigo-700 dark:text-indigo-300', bar: 'bg-indigo-400/40' },
+                emerald: { bg: 'from-emerald-500/15 via-teal-500/10 to-cyan-500/15', accent: 'bg-emerald-600', pill: 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300', bar: 'bg-emerald-400/40' },
+                amber: { bg: 'from-amber-500/15 via-orange-500/10 to-rose-500/15', accent: 'bg-amber-500', pill: 'bg-amber-500/20 text-amber-700 dark:text-amber-300', bar: 'bg-amber-400/40' },
+                sky: { bg: 'from-sky-500/15 via-blue-500/10 to-indigo-500/15', accent: 'bg-sky-600', pill: 'bg-sky-500/20 text-sky-700 dark:text-sky-300', bar: 'bg-sky-400/40' },
+                rose: { bg: 'from-rose-500/15 via-pink-500/10 to-fuchsia-500/15', accent: 'bg-rose-600', pill: 'bg-rose-500/20 text-rose-700 dark:text-rose-300', bar: 'bg-rose-400/40' }
+            };
+            const p = palettes[project.theme] || palettes.indigo;
+
+            if (project.category === 'Web App') {
+                return `
+                    <div class="w-full h-full bg-gradient-to-br ${p.bg} p-4 flex gap-3 select-none">
+                        <div class="w-12 rounded-xl bg-white/80 dark:bg-slate-800/80 p-2 flex flex-col gap-2 shadow-sm">
+                            <div class="w-6 h-6 rounded-lg ${p.accent} mx-auto"></div>
+                            <div class="w-full h-1.5 rounded bg-slate-200 dark:bg-slate-700 mt-2"></div>
+                            <div class="w-4/5 h-1.5 rounded bg-slate-200 dark:bg-slate-700"></div>
+                            <div class="w-full h-1.5 rounded bg-slate-200 dark:bg-slate-700"></div>
+                        </div>
+                        <div class="flex-1 flex flex-col gap-2.5">
+                            <div class="flex items-center justify-between bg-white/80 dark:bg-slate-800/80 rounded-xl px-3 py-2 shadow-sm">
+                                <span class="text-[11px] font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(project.title)}</span>
+                                <span class="px-2 py-0.5 rounded-md text-[9px] font-semibold ${p.pill}">APP</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 flex-1">
+                                <div class="bg-white/80 dark:bg-slate-800/80 rounded-xl p-2.5 shadow-sm flex flex-col justify-between">
+                                    <div class="w-8 h-2 rounded ${p.bar}"></div>
+                                    <div class="flex items-end gap-1 h-10 pt-2">
+                                        <div class="flex-1 bg-slate-200 dark:bg-slate-700 rounded-t h-1/2"></div>
+                                        <div class="flex-1 ${p.accent} rounded-t h-4/5"></div>
+                                        <div class="flex-1 bg-slate-200 dark:bg-slate-700 rounded-t h-2/3"></div>
+                                        <div class="flex-1 ${p.accent} rounded-t h-full"></div>
+                                    </div>
+                                </div>
+                                <div class="bg-white/80 dark:bg-slate-800/80 rounded-xl p-2.5 shadow-sm flex flex-col gap-1.5 justify-center">
+                                    <div class="w-full h-2 rounded bg-slate-200 dark:bg-slate-700"></div>
+                                    <div class="w-3/4 h-2 rounded ${p.bar}"></div>
+                                    <div class="w-5/6 h-2 rounded bg-slate-200 dark:bg-slate-700"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (project.category === 'Ferramenta') {
+                return `
+                    <div class="w-full h-full bg-gradient-to-br ${p.bg} p-4 flex flex-col justify-between select-none">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white/90 dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 shadow-sm">
+                                ⚡ ${escapeHtml(project.title)}
+                            </span>
+                            <div class="flex gap-1">
+                                <span class="w-6 h-5 rounded bg-white/80 dark:bg-slate-800/80"></span>
+                                <span class="w-10 h-5 rounded ${p.accent}"></span>
+                            </div>
+                        </div>
+                        <div class="bg-white/90 dark:bg-slate-900/90 rounded-xl p-3 shadow-sm border border-white/50 dark:border-slate-700/50 space-y-2">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full ${p.accent}"></div>
+                                <div class="h-2 w-1/2 rounded bg-slate-200 dark:bg-slate-700"></div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 pt-1">
+                                <div class="h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700"></div>
+                                <div class="h-10 rounded-lg ${p.bg} border border-indigo-300/30"></div>
+                                <div class="h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="w-full h-full bg-gradient-to-br ${p.bg} p-4 flex flex-col justify-between select-none">
+                    <div class="flex items-center justify-between px-2">
+                        <div class="w-12 h-2 rounded-full ${p.accent}"></div>
+                        <div class="flex gap-2">
+                            <div class="w-6 h-1.5 rounded bg-slate-400/40"></div>
+                            <div class="w-6 h-1.5 rounded bg-slate-400/40"></div>
+                            <div class="w-6 h-1.5 rounded bg-slate-400/40"></div>
+                        </div>
+                    </div>
+                    <div class="bg-white/85 dark:bg-slate-800/85 backdrop-blur-sm rounded-2xl p-4 text-center shadow-sm my-auto">
+                        <div class="inline-block px-2 py-0.5 rounded-full text-[9px] font-semibold ${p.pill} mb-1.5">SITE WEB</div>
+                        <div class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">${escapeHtml(project.title)}</div>
+                        <div class="w-2/3 h-1.5 rounded bg-slate-200 dark:bg-slate-700 mx-auto mt-2"></div>
+                        <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg ${p.accent} text-white text-[10px] font-medium">
+                            Explorar agora
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById('projectsGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (projects.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = projects.map(project => {
+                const cleanDomain = project.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+                const isLive = livePreviewIds.has(project.id);
+
+                let previewContent = '';
+                if (isLive) {
+                    previewContent = `<iframe src="${escapeHtml(project.url)}" title="Pré-visualização ${escapeHtml(project.title)}" class="w-full h-full border-0 bg-white" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>`;
+                } else if (project.image) {
+                    previewContent = `<img src="${escapeHtml(project.image)}" alt="Pré-visualização ${escapeHtml(project.title)}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.parentElement.innerHTML=generateMockupFallback('${project.id}');">`;
+                } else {
+                    previewContent = `<div class="w-full h-full group-hover:scale-[1.03] transition-transform duration-500">${generateMockupHTML(project)}</div>`;
+                }
+
+                return `
+                    <article class="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-amber-500/5 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="bg-slate-100 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800">
+                            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                </div>
+                                <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 mx-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 truncate hover:text-amber-600 dark:hover:text-amber-400 transition-colors flex items-center gap-1.5">
+                                    <i data-lucide="lock" class="w-2.5 h-2.5 text-emerald-500 shrink-0"></i>
+                                    <span class="truncate">${escapeHtml(cleanDomain)}</span>
+                                </a>
+                                <button onclick="toggleLivePreview('${project.id}')" title="${isLive ? 'Voltar ao cartão gráfico' : 'Pré-visualização ao vivo (iframe)'}" class="p-1.5 rounded-lg text-xs transition-colors ${isLive ? 'bg-amber-600 text-white' : 'text-slate-500 hover:bg-slate-200/80 dark:hover:bg-slate-800'}">
+                                    <i data-lucide="${isLive ? 'image' : 'monitor-play'}" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                            <div class="relative h-48 w-full overflow-hidden bg-slate-50 dark:bg-slate-900">
+                                ${previewContent}
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                                    ${escapeHtml(project.category)}
+                                </span>
+                                <div class="flex items-center gap-1 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                                    <button onclick="openProjectModal('${project.id}')" title="Editar projeto" class="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <button onclick="deleteProject('${project.id}')" title="Eliminar projeto" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1.5 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                                ${escapeHtml(project.title)}
+                            </h3>
+
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1">
+                                ${escapeHtml(project.description)}
+                            </p>
+
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                ${project.tags.map(tag => `
+                                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                        ${escapeHtml(tag)}
+                                    </span>
+                                `).join('')}
+                            </div>
+
+                            <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-amber-600 dark:bg-slate-800 dark:hover:bg-amber-600 text-white font-medium text-sm transition-colors flex items-center justify-center gap-2 group/btn">
+                                <span>Abrir projeto</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform"></i>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function generateMockupFallback(id) {
+            const proj = projects.find(p => p.id === id);
+            return proj ? generateMockupHTML(proj) : '';
+        }
+
+        function openProjectModal(id = null) {
+            const modal = document.getElementById('projectModal');
+            const form = document.getElementById('projectForm');
+            form.reset();
+
+            if (id) {
+                const proj = projects.find(p => p.id === id);
+                if (!proj) return;
+                document.getElementById('modalTitle').textContent = 'Editar Projeto';
+                document.getElementById('projectId').value = proj.id;
+                document.getElementById('projTitle').value = proj.title;
+                document.getElementById('projCategory').value = proj.category;
+                document.getElementById('projTheme').value = proj.theme || 'amber';
+                document.getElementById('projUrl').value = proj.url;
+                document.getElementById('projDesc').value = proj.description;
+                document.getElementById('projTags').value = proj.tags.join(', ');
+                document.getElementById('projImage').value = proj.image || '';
+            } else {
+                document.getElementById('modalTitle').textContent = 'Novo Projeto';
+                document.getElementById('projectId').value = '';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveProject(event) {
+            event.preventDefault();
+            const id = document.getElementById('projectId').value;
+            const title = document.getElementById('projTitle').value.trim();
+            const category = document.getElementById('projCategory').value;
+            const theme = document.getElementById('projTheme').value;
+            const url = document.getElementById('projUrl').value.trim();
+            const description = document.getElementById('projDesc').value.trim();
+            const tagsRaw = document.getElementById('projTags').value;
+            const image = document.getElementById('projImage').value.trim();
+
+            const tags = tagsRaw.split(',').map(t => t.trim()).filter(Boolean);
+
+            if (id) {
+                const idx = projects.findIndex(p => p.id === id);
+                if (idx !== -1) {
+                    projects[idx] = { ...projects[idx], title, category, theme, url, description, tags, image };
+                    showToast('Projeto atualizado com sucesso');
+                }
+            } else {
+                projects.unshift({
+                    id: 'proj-' + Date.now(),
+                    title,
+                    category,
+                    theme,
+                    url,
+                    description,
+                    tags: tags.length ? tags : [category],
+                    image
+                });
+                showToast('Novo projeto adicionado');
+            }
+
+            persistProjects();
+            renderProjects();
+            closeProjectModal();
+        }
+
+        function deleteProject(id) {
+            projects = projects.filter(p => p.id !== id);
+            livePreviewIds.delete(id);
+            persistProjects();
+            renderProjects();
+            showToast('Projeto removido');
+        }
+
+        function openExportModal() {
+            const modal = document.getElementById('exportModal');
+            document.getElementById('exportJsonArea').value = JSON.stringify(projects, null, 2);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeExportModal() {
+            const modal = document.getElementById('exportModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyExportJson() {
+            const textarea = document.getElementById('exportJsonArea');
+            textarea.select();
+            document.execCommand('copy');
+            showToast('Configuração JSON copiada para a área de transferência');
+        }
+
+        function downloadStandaloneHtml() {
+            const currentDoc = document.documentElement.outerHTML;
+            const updatedDoc = currentDoc.replace(
+                /const DEFAULT_PROJECTS = \[[\s\S]*?\];/,
+                `const DEFAULT_PROJECTS = ${JSON.stringify(projects, null, 4)};`
+            );
+            const blob = new Blob(['<!DOCTYPE html>
+' + updatedDoc], { type: 'text/html;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'boutique-hotel-teatro-hub.html';
+            link.click();
+            URL.revokeObjectURL(link.href);
+            showToast('Ficheiro HTML transferido');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
