@@ -356,15 +356,15 @@
                             </div>
                             <div>
                                 <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">AI Review Responder — Boutique Hotel Teatro</h2>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">Cole a avaliação completa (com ou sem nome) e escolha o tom de resposta desejado.</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Cole a avaliação do hóspede (Booking, Google, TripAdvisor) e gere uma resposta elegante e personalizada.</p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Nome do Hóspede</label>
-                            <input type="text" id="revGuestName" placeholder="Auto-detetado ou manual..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Nome do Hóspede (Opcional)</label>
+                            <input type="text" id="revGuestName" placeholder="Ex: Maria, John..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Idioma da Resposta</label>
@@ -378,29 +378,19 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Tom da Resposta</label>
-                            <select id="revTone" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
-                                <option value="boutique">Elegante &amp; Boutique (Padrão)</option>
-                                <option value="warm">Caloroso &amp; Acolhedor</option>
-                                <option value="formal">Formal &amp; Institucional</option>
-                                <option value="short">Curto &amp; Direto</option>
-                                <option value="empathetic">Empático &amp; Conciliador</option>
-                            </select>
-                        </div>
-                        <div>
                             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Tipo de Avaliação</label>
                             <select id="revSentiment" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
                                 <option value="auto">Detetar Automaticamente</option>
                                 <option value="positive">Positiva / Excelente (9-10)</option>
-                                <option value="mixed">Mista / Sugestão (7-8)</option>
+                                <option value="mixed">Mista / Sugestão de Melhoria (7-8)</option>
                                 <option value="negative">Crítica / Reclamação (&lt; 7)</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="mb-4">
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Comentário do Hóspede (Cole aqui — deteta o nome automaticamente)</label>
-                        <textarea id="revInputText" oninput="autoDetectGuestNameFromReview()" rows="4" placeholder="Ex: 'Maria Silva - Portugal: Adorámos a estadia...' ou 'By John, Oct 2026: Great location...'" class="w-full p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm"></textarea>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Comentário do Hóspede</label>
+                        <textarea id="revInputText" rows="4" placeholder="Cole aqui o comentário deixado pelo hóspede..." class="w-full p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm"></textarea>
                     </div>
 
                     <div class="flex justify-end mb-5">
@@ -1459,84 +1449,32 @@
         }
 
         /* =========================================================================
-           5. MINI-APP 4: AI REVIEW RESPONDER (COM DETEÇÃO DE NOME E TONS)
+           5. MINI-APP 4: AI REVIEW RESPONDER
            ========================================================================= */
-        function extractGuestNameFromText(rawText) {
-            if (!rawText) return '';
-            const lines = rawText.split(/
-?
-/).map(l => l.trim()).filter(Boolean);
-            if (lines.length === 0) return '';
-
-            const blacklist = /^(booking|google|tripadvisor|expedia|hotels|airbnb|verified|stay|stayed|review|avaliação|recensione|reseña|avis|excelente|excellent|ottimo|maravilhoso|wonderful|good|bom|buono|pontuação|score|data|date|quarto|room|camera|casal|couple|família|family|solo|negócios|business)$/i;
-
-            // 1. Padrões explícitos: "By John", "Por Maria", "De Carlos", "Reviewer: Anna", "Hóspede: Pedro"
-            const explicitMatch = rawText.match(/(?:^|
-|)(?:by|por|de|from|da|reviewer|hóspede|guest|ospite|cliente)\s*[:\-]?\s*([A-ZÀ-Ý][a-zà-ÿ]{1,20}(?:\s+[A-ZÀ-Ý][a-zà-ÿ]{1,20})?)/i);
-            if (explicitMatch && explicitMatch[1]) {
-                const candidate = explicitMatch[1].trim();
-                if (!blacklist.test(candidate.split(' ')[0])) return candidate;
-            }
-
-            // 2. Assinatura no final do comentário: "- Maria", "— John & Sarah", "Regards, Marco"
-            const signMatch = rawText.match(/(?:[\-\—]\s*|regards,?\s*|cumprimentos,?\s*|saluti,?\s*|saludos,?\s*)([A-ZÀ-Ý][a-zà-ÿ]{1,18}(?:\s+(?:&|e|and)\s+[A-ZÀ-Ý][a-zà-ÿ]{1,18})?)\s*$/i);
-            if (signMatch && signMatch[1]) {
-                const candidate = signMatch[1].trim();
-                if (!blacklist.test(candidate.split(' ')[0])) return candidate;
-            }
-
-            // 3. Primeira linha típica de Booking/Google (ex: "Maria Silva" ou "João • Portugal" ou "Anna, 9.5")
-            const firstLine = lines[0];
-            const headerMatch = firstLine.match(/^([A-ZÀ-Ý][a-zà-ÿ]{1,18}(?:\s+[A-ZÀ-Ý][a-zà-ÿ]{1,18})?)(?:\s*[\|\-•·,\(]|$)/);
-            if (headerMatch && headerMatch[1]) {
-                const candidate = headerMatch[1].trim();
-                const words = candidate.split(/\s+/);
-                if (words.length <= 2 && !blacklist.test(words[0])) {
-                    return candidate;
-                }
-            }
-
-            return '';
-        }
-
-        function autoDetectGuestNameFromReview() {
-            const text = document.getElementById('revInputText').value;
-            const nameInput = document.getElementById('revGuestName');
-            const detected = extractGuestNameFromText(text);
-            if (detected) {
-                nameInput.value = detected;
-            }
-        }
-
         function detectReviewLanguage(text) {
             const t = text.toLowerCase();
-            if (/(obrigado|obrigada|pequeno-almoço|quarto|funcionários|localização|estadia|excelente|adorámos|muito bom)/.test(t)) return 'pt';
-            if (/(grazie|colazione|camera|personale|posizione|soggiorno|ottimo|pulizia|bellissimo|consigliato)/.test(t)) return 'it';
-            if (/(gracias|desayuno|habitación|personal|ubicación|estancia|excelente|maravilloso)/.test(t)) return 'es';
-            if (/(merci|petit-déjeuner|chambre|personnel|emplacement|séjour|parfait|très bien)/.test(t)) return 'fr';
+            if (/\b(obrigado|obrigada|pequeno-almoço|quarto|funcionários|localização|estadia|excelente)\b/.test(t)) return 'pt';
+            if (/\b(grazie|colazione|camera|personale|posizione|soggiorno|ottimo|pulizia)\b/.test(t)) return 'it';
+            if (/\b(gracias|desayuno|habitación|personal|ubicación|estancia|excelente)\b/.test(t)) return 'es';
+            if (/\b(merci|petit-déjeuner|chambre|personnel|emplacement|séjour)\b/.test(t)) return 'fr';
             return 'en';
         }
 
         function detectReviewSentiment(text) {
             const t = text.toLowerCase();
             const negWords = /(bad|poor|dirty|noise|noisy|cold|problem|terrible|worst|rude|ruim|sujo|barulho|frio|problema|péssimo|sporco|rumore|freddo|pessimo|malo|sucio|ruido)/;
-            const posWords = /(amazing|wonderful|great|excellent|perfect|friendly|clean|lovely|best|excelente|maravilhoso|perfeito|simpáticos|limpo|ótima|adorámos|ottimo|perfetto|gentile|pulito|fantastico)/;
+            const posWords = /(amazing|wonderful|great|excellent|perfect|friendly|clean|lovely|best|excelente|maravilhoso|perfeito|simpáticos|limpo|ótima|ottimo|perfetto|gentile|pulito|fantastico)/;
             if (negWords.test(t) && posWords.test(t)) return 'mixed';
             if (negWords.test(t)) return 'negative';
             return 'positive';
         }
 
         function generateHotelReviewReply() {
+            const guest = document.getElementById('revGuestName').value.trim();
             const reviewText = document.getElementById('revInputText').value.trim();
             if (!reviewText) {
                 showToast("Cole primeiro a avaliação do hóspede.");
                 return;
-            }
-
-            let guest = document.getElementById('revGuestName').value.trim();
-            if (!guest) {
-                guest = extractGuestNameFromText(reviewText);
-                if (guest) document.getElementById('revGuestName').value = guest;
             }
 
             let lang = document.getElementById('revLang').value;
@@ -1545,512 +1483,41 @@
             let sentiment = document.getElementById('revSentiment').value;
             if (sentiment === 'auto') sentiment = detectReviewSentiment(reviewText);
 
-            const tone = document.getElementById('revTone').value;
-
             const t = reviewText.toLowerCase();
             const mentionsBreakfast = /(breakfast|pequeno-almoço|colazione|desayuno|petit-déjeuner)/.test(t);
             const mentionsStaff = /(staff|team|equipa|funcionários|personale|personal|personnel)/.test(t);
             const mentionsLocation = /(location|localização|centro|center|posizione|ubicación|emplacement)/.test(t);
 
-            const greeting = {
+            const templates = {
                 pt: {
-                    boutique: `Caro(a) ${guest || 'Hóspede'},`,
-                    warm: `Olá ${guest || 'estimado(a) Hóspede'}!`,
-                    formal: `Exmo(a). Sr(a). ${guest || 'Hóspede'},`,
-                    short: `Olá ${guest || 'Hóspede'},`,
-                    empathetic: `Caro(a) ${guest || 'Hóspede'},`
+                    positive: `Caro(a) ${guest || 'Hóspede'},\n\nMuito obrigado por partilhar a sua avaliação sobre a sua recente estadia no Boutique Hotel Teatro. Ficamos imensamente satisfeitos por saber que apreciou a sua experiência connosco${mentionsLocation ? ', em especial a nossa localização privilegiada no coração de Angra do Heroísmo' : ''}${mentionsBreakfast ? ' e o nosso pequeno-almoço' : ''}.\n\n${mentionsStaff ? 'Partilharemos com todo o gosto as suas amáveis palavras com toda a nossa equipa, que trabalha diariamente para proporcionar um acolhimento memorável.\n\n' : ''}Será um enorme prazer voltar a recebê-lo(a) numa próxima visita à Ilha Terceira.\n\nCom os melhores cumprimentos,\nA Equipa do Boutique Hotel Teatro`,
+                    mixed: `Caro(a) ${guest || 'Hóspede'},\n\nAgradecemos o tempo dedicado a avaliar a sua estadia no Boutique Hotel Teatro. Ficamos satisfeitos por saber que apreciou vários aspetos da sua visita, e agradecemos igualmente os seus comentários construtivos, que já partilhámos com a nossa equipa para continuarmos a aperfeiçoar os nossos serviços.\n\nEsperamos ter a oportunidade de o(a) receber novamente em Angra do Heroísmo para uma experiência ainda mais completa.\n\nCom os melhores cumprimentos,\nA Direção — Boutique Hotel Teatro`,
+                    negative: `Caro(a) ${guest || 'Hóspede'},\n\nAgradecemos o seu feedback sobre a sua estadia no Boutique Hotel Teatro. Lamentamos sinceramente que a sua experiência não tenha correspondido totalmente às suas expectativas.\n\nLevamos cada comentário com a máxima atenção e já estamos a analisar internamente os pontos mencionados para garantir que situações semelhantes não se repitam. Esperamos poder voltar a recebê-lo(a) no futuro e demonstrar o verdadeiro padrão de hospitalidade do nosso hotel.\n\nCom os melhores cumprimentos,\nA Direção — Boutique Hotel Teatro`
                 },
                 en: {
-                    boutique: `Dear ${guest || 'Guest'},`,
-                    warm: `Hello ${guest || 'dear Guest'}!`,
-                    formal: `Dear Mr./Ms. ${guest || 'Guest'},`,
-                    short: `Hi ${guest || 'Guest'},`,
-                    empathetic: `Dear ${guest || 'Guest'},`
+                    positive: `Dear ${guest || 'Guest'},\n\nThank you very much for taking the time to share your wonderful review following your stay at Boutique Hotel Teatro. We are delighted to know that you enjoyed your time with us${mentionsLocation ? ', especially our central location in Angra do Heroísmo' : ''}${mentionsBreakfast ? ' and our breakfast selection' : ''}.\n\n${mentionsStaff ? 'We will gladly share your kind words with our entire team, as they are a great source of motivation.\n\n' : ''}We look forward to welcoming you back on your next visit to Terceira Island.\n\nWarm regards,\nThe Boutique Hotel Teatro Team`,
+                    mixed: `Dear ${guest || 'Guest'},\n\nThank you for sharing your feedback about your stay at Boutique Hotel Teatro. We are pleased that you enjoyed parts of your visit, and we truly value your constructive remarks, which help us continuously improve our guest experience.\n\nWe hope to have the pleasure of welcoming you back to Angra do Heroísmo in the future.\n\nKind regards,\nManagement — Boutique Hotel Teatro`,
+                    negative: `Dear ${guest || 'Guest'},\n\nThank you for taking the time to review your stay at Boutique Hotel Teatro. We sincerely regret that your experience did not meet your expectations.\n\nPlease rest assured that we take your comments very seriously and have shared them with our team to address the issues raised. We hope you will give us another opportunity to welcome you back and provide you with the high standard of hospitality we strive for.\n\nSincerely,\nManagement — Boutique Hotel Teatro`
                 },
                 it: {
-                    boutique: `Gentile ${guest || 'Ospite'},`,
-                    warm: `Carissimo/a ${guest || 'Ospite'}!`,
-                    formal: `Egregio/a ${guest || 'Ospite'},`,
-                    short: `Ciao ${guest || 'Ospite'},`,
-                    empathetic: `Gentile ${guest || 'Ospite'},`
+                    positive: `Gentile ${guest || 'Ospite'},\n\nLa ringraziamo di cuore per aver condiviso la sua splendida recensione sul suo soggiorno presso il Boutique Hotel Teatro. Siamo lieti che abbia apprezzato la sua esperienza con noi${mentionsLocation ? ', in particolare la nostra posizione centrale ad Angra do Heroísmo' : ''}${mentionsBreakfast ? ' e la nostra colazione' : ''}.\n\n${mentionsStaff ? 'Condivideremo con grande piacere le sue parole con tutto il nostro team.\n\n' : ''}Speriamo di poterla accogliere nuovamente molto presto sull'Isola di Terceira.\n\nCordiali saluti,\nIl Team del Boutique Hotel Teatro`,
+                    mixed: `Gentile ${guest || 'Ospite'},\n\nLa ringraziamo per aver dedicato del tempo a recensire il suo soggiorno al Boutique Hotel Teatro. Siamo felici che abbia apprezzato diversi aspetti della struttura e facciamo tesoro dei suoi preziosi suggerimenti per migliorare ulteriormente i nostri servizi.\n\nSperiamo di riaverla presto nostro ospite ad Angra do Heroísmo.\n\nCordiali saluti,\nLa Direzione — Boutique Hotel Teatro`,
+                    negative: `Gentile ${guest || 'Ospite'},\n\nLa ringraziamo per il suo riscontro sul soggiorno presso il Boutique Hotel Teatro. Ci dispiace sinceramente che la sua esperienza non sia stata all'altezza delle sue aspettative.\n\nPrendiamo molto seriamente ogni segnalazione e stiamo già intervenendo sui punti da lei evidenziati. Ci auguriamo di poterla accogliere nuovamente in futuro per offrirle un soggiorno pienamente soddisfacente.\n\nCordiali saluti,\nLa Direzione — Boutique Hotel Teatro`
                 },
                 es: {
-                    boutique: `Estimado/a ${guest || 'Huésped'},`,
-                    warm: `¡Hola ${guest || 'estimado/a Huésped'}!`,
-                    formal: `Distinguido/a ${guest || 'Huésped'},`,
-                    short: `Hola ${guest || 'Huésped'},`,
-                    empathetic: `Estimado/a ${guest || 'Huésped'},`
+                    positive: `Estimado/a ${guest || 'Huésped'},\n\nMuchas gracias por compartir su excelente valoración tras su estancia en el Boutique Hotel Teatro. Nos alegra saber que disfrutó de su visita${mentionsLocation ? ', especialmente de nuestra ubicación en Angra do Heroísmo' : ''}${mentionsBreakfast ? ' y de nuestro desayuno' : ''}.\n\nSerá un verdadero placer volver a darle la bienvenida en su próximo viaje a la Isla Terceira.\n\nAtentamente,\nEl Equipo de Boutique Hotel Teatro`,
+                    mixed: `Estimado/a ${guest || 'Huésped'},\n\nGracias por compartir su opinión sobre su estancia en el Boutique Hotel Teatro. Agradecemos tanto sus palabras positivas como sus sugerencias de mejora, que ya hemos trasladado a nuestro equipo.\n\nEsperamos volver a recibirle pronto.\n\nAtentamente,\nLa Dirección — Boutique Hotel Teatro`,
+                    negative: `Estimado/a ${guest || 'Huésped'},\n\nGracias por hacernos llegar sus comentarios sobre su estancia en el Boutique Hotel Teatro. Lamentamos sinceramente que su experiencia no haya cumplido con sus expectativas.\n\nEstamos revisando internamente lo ocurrido para seguir mejorando. Esperamos tener la oportunidad de recibirle nuevamente en el futuro.\n\nAtentamente,\nLa Dirección — Boutique Hotel Teatro`
                 },
                 fr: {
-                    boutique: `Cher/Chère ${guest || 'Client(e)'},`,
-                    warm: `Bonjour ${guest || 'cher/chère Client(e)'} !`,
-                    formal: `Madame, Monsieur ${guest || ''},`.replace(' ,', ','),
-                    short: `Bonjour ${guest || 'Client(e)'},`,
-                    empathetic: `Cher/Chère ${guest || 'Client(e)'},`
+                    positive: `Cher/Chère ${guest || 'Client(e)'},\n\nUn grand merci d'avoir partagé votre avis suite à votre séjour au Boutique Hotel Teatro. Nous sommes ravis que vous ayez apprécié votre expérience parmi nous${mentionsLocation ? ', notamment notre emplacement au cœur d\'Angra do Heroísmo' : ''}.\n\nCe sera un plaisir de vous accueillir à nouveau sur l'île de Terceira.\n\nCordialement,\nL'Équipe du Boutique Hotel Teatro`,
+                    mixed: `Cher/Chère ${guest || 'Client(e)'},\n\nMerci d'avoir pris le temps d'évaluer votre séjour au Boutique Hotel Teatro. Nous prenons bonne note de vos remarques constructives afin d'améliorer continuellement nos services.\n\nAu plaisir de vous revoir prochainement.\n\nCordialement,\nLa Direction — Boutique Hotel Teatro`,
+                    negative: `Cher/Chère ${guest || 'Client(e)'},\n\nNous vous remercions pour votre retour concernant votre séjour au Boutique Hotel Teatro et regrettons sincèrement que celui-ci n'ait pas été à la hauteur de vos attentes.\n\nSoyez assuré(e) que vos remarques ont été prises en compte avec la plus grande attention.\n\nCordialement,\nLa Direction — Boutique Hotel Teatro`
                 }
             };
 
-            const bodies = {
-                pt: {
-                    boutique: {
-                        positive: `Muito obrigado por partilhar a sua avaliação sobre a sua estadia no Boutique Hotel Teatro. Ficamos imensamente satisfeitos por saber que apreciou a sua experiência connosco${mentionsLocation ? ', em especial a nossa localização privilegiada no coração de Angra do Heroísmo' : ''}${mentionsBreakfast ? ' e o nosso pequeno-almoço' : ''}.
-
-${mentionsStaff ? 'Partilharemos com todo o gosto as suas amáveis palavras com toda a nossa equipa.
-
-' : ''}Será um enorme prazer voltar a recebê-lo(a) numa próxima visita à Ilha Terceira.
-
-Com os melhores cumprimentos,
-A Equipa do Boutique Hotel Teatro`,
-                        mixed: `Agradecemos o tempo dedicado a avaliar a sua estadia no Boutique Hotel Teatro. Ficamos satisfeitos por saber que apreciou vários aspetos da sua visita e agradecemos igualmente os seus comentários construtivos, que nos ajudam a aperfeiçoar continuamente os nossos serviços.
-
-Esperamos ter o prazer de o(a) receber novamente em Angra do Heroísmo.
-
-Com os melhores cumprimentos,
-A Direção — Boutique Hotel Teatro`,
-                        negative: `Agradecemos o seu feedback sobre a sua estadia no Boutique Hotel Teatro. Lamentamos sinceramente que a sua experiência não tenha correspondido às suas expectativas.
-
-Levamos cada comentário com a máxima atenção e já estamos a analisar internamente os pontos mencionados. Esperamos poder voltar a recebê-lo(a) no futuro para demonstrar o verdadeiro padrão de hospitalidade do nosso hotel.
-
-Com os melhores cumprimentos,
-A Direção — Boutique Hotel Teatro`
-                    },
-                    warm: {
-                        positive: `Que alegria ler as suas palavras! Muito obrigado por nos ter escolhido e por partilhar tanto carinho sobre a sua estadia no Boutique Hotel Teatro${mentionsBreakfast ? ' e o nosso pequeno-almoço' : ''}.
-
-${mentionsStaff ? 'Toda a nossa equipa ficou radiante com o seu elogio — recebê-lo(a) foi um verdadeiro prazer!
-
-' : ''}A nossa porta estará sempre aberta para quando quiser regressar à Ilha Terceira.
-
-Um grande abraço de toda a equipa,
-Boutique Hotel Teatro`,
-                        mixed: `Muito obrigado pela sua visita e pela sinceridade da sua partilha! Ficamos muito felizes por ter gostado de vários momentos connosco e já tomámos nota das suas sugestões para tornar a sua próxima estadia ainda mais especial.
-
-Até breve em Angra do Heroísmo!
-
-Com carinho,
-A Equipa do Boutique Hotel Teatro`,
-                        negative: `Muito obrigado por nos escrever com tanta franqueza. Ficamos verdadeiramente tristes por saber que nem tudo correu como desejava durante a sua passagem pelo Boutique Hotel Teatro.
-
-Queremos muito melhorar os pontos que referiu e esperamos ter a oportunidade de o(a) voltar a acolher com todo o conforto e simpatia que merece.
-
-Com os nossos melhores votos,
-A Equipa do Boutique Hotel Teatro`
-                    },
-                    formal: {
-                        positive: `A Direção do Boutique Hotel Teatro agradece vivamente a excelente classificação atribuída à sua recente estadia. É uma honra constatar que as nossas instalações${mentionsLocation ? ', a localização central em Angra do Heroísmo' : ''} e os serviços prestados corresponderam plenamente às suas expectativas.
-
-Permanecemos ao seu inteiro dispor para futuras estadias na Ilha Terceira.
-
-Atentamente,
-A Direção — Boutique Hotel Teatro`,
-                        mixed: `Agradecemos a sua avaliação detalhada referente à sua estadia no Boutique Hotel Teatro. Registamos com apreço os aspetos positivos destacados, bem como as suas observações, as quais merecerão a nossa melhor atenção no âmbito da melhoria contínua da qualidade.
-
-Com os melhores cumprimentos,
-A Direção — Boutique Hotel Teatro`,
-                        negative: `Acusamos a receção do seu comentário relativo à sua recente estadia no Boutique Hotel Teatro e apresentamos as nossas sinceras desculpas pelos inconvenientes verificados.
-
-As questões apontadas foram já encaminhadas para os departamentos responsáveis para imediata correção. Esperamos merecer novamente a sua preferência numa futura oportunidade.
-
-Atentamente,
-A Direção — Boutique Hotel Teatro`
-                    },
-                    short: {
-                        positive: `Muito obrigado pela sua excelente avaliação! Ficamos muito felizes que tenha gostado da sua estadia no Boutique Hotel Teatro. Esperamos vê-lo(a) novamente em breve!
-
-Cumprimentos,
-Equipa Boutique Hotel Teatro`,
-                        mixed: `Obrigado pelo seu comentário e pelas suas sugestões! Ficamos contentes por ter apreciado a estadia e esperamos recebê-lo(a) novamente em Angra do Heroísmo.
-
-Cumprimentos,
-Equipa Boutique Hotel Teatro`,
-                        negative: `Obrigado pelo seu feedback. Lamentamos que a estadia não tenha sido perfeita e já estamos a trabalhar nos pontos indicados. Esperamos recebê-lo(a) novamente.
-
-Cumprimentos,
-Direção Boutique Hotel Teatro`
-                    },
-                    empathetic: {
-                        positive: `Ficamos profundamente gratos por saber que se sentiu tão bem acolhido(a) no Boutique Hotel Teatro. O bem-estar de cada hóspede é a nossa maior prioridade, e saber que levamos boas memórias da Ilha Terceira enche-nos de orgulho.
-
-Estaremos sempre aqui para o(a) receber com o mesmo cuidado.
-
-Com estima,
-A Equipa do Boutique Hotel Teatro`,
-                        mixed: `Compreendemos perfeitamente os pontos que partilhou e agradecemos imenso a forma construtiva como avaliou a sua estadia. Valorizamos muito a perspetiva dos nossos hóspedes para evoluirmos todos os dias.
-
-Esperamos poder recebê-lo(a) novamente e superar todas as expectativas.
-
-Com estima,
-A Equipa do Boutique Hotel Teatro`,
-                        negative: `Lamentamos profundamente o transtorno causado durante a sua estadia e compreendemos perfeitamente a sua insatisfação. Pedimos sinceras desculpas por não termos estado à altura do que esperava de nós.
-
-O seu relato é fundamental para corrigirmos falhas e garantirmos o cuidado que cada hóspede merece. Gostaríamos muito de ter uma nova oportunidade para reconquistar a sua confiança.
-
-Com sincera estima,
-A Direção — Boutique Hotel Teatro`
-                    }
-                },
-                en: {
-                    boutique: {
-                        positive: `Thank you very much for sharing your wonderful review following your stay at Boutique Hotel Teatro. We are delighted to know that you enjoyed your experience with us${mentionsLocation ? ', especially our central location in Angra do Heroísmo' : ''}${mentionsBreakfast ? ' and our breakfast selection' : ''}.
-
-${mentionsStaff ? 'We will gladly share your kind words with our entire team.
-
-' : ''}We look forward to welcoming you back on your next visit to Terceira Island.
-
-Warm regards,
-The Boutique Hotel Teatro Team`,
-                        mixed: `Thank you for taking the time to review your stay at Boutique Hotel Teatro. We are pleased that you enjoyed parts of your visit, and we truly value your constructive remarks, which help us continuously enhance our guest experience.
-
-We hope to welcome you back to Angra do Heroísmo in the future.
-
-Kind regards,
-Management — Boutique Hotel Teatro`,
-                        negative: `Thank you for sharing your feedback regarding your stay at Boutique Hotel Teatro. We sincerely regret that your experience did not meet your expectations.
-
-Please be assured that we take your comments very seriously and have addressed them internally. We hope to have another opportunity to welcome you back and provide the true hospitality we strive for.
-
-Sincerely,
-Management — Boutique Hotel Teatro`
-                    },
-                    warm: {
-                        positive: `What a joy to read your lovely words! Thank you so much for staying with us at Boutique Hotel Teatro${mentionsBreakfast ? ' and for enjoying our breakfast' : ''}.
-
-${mentionsStaff ? 'Our whole team was thrilled to read your kind compliment — hosting you was an absolute pleasure!
-
-' : ''}Our doors will always be open whenever you return to Terceira Island.
-
-Warmest wishes from all of us,
-Boutique Hotel Teatro`,
-                        mixed: `Thank you so much for visiting us and for sharing your honest thoughts! We are glad you enjoyed many moments of your stay and have already noted your helpful suggestions to make your next visit even better.
-
-See you again soon in Angra do Heroísmo!
-
-Warmly,
-The Boutique Hotel Teatro Team`,
-                        negative: `Thank you for reaching out and sharing your experience with such honesty. We are truly sorry that not everything went smoothly during your stay at Boutique Hotel Teatro.
-
-We care deeply about our guests' comfort and hope we will have the chance to welcome you back for a much better stay.
-
-Warm regards,
-The Boutique Hotel Teatro Team`
-                    },
-                    formal: {
-                        positive: `The Management of Boutique Hotel Teatro sincerely thanks you for your outstanding rating. It is an honor to know that our facilities${mentionsLocation ? ', central location in Angra do Heroísmo,' : ''} and service fully met your expectations.
-
-We remain entirely at your disposal for future stays on Terceira Island.
-
-Yours faithfully,
-Management — Boutique Hotel Teatro`,
-                        mixed: `Thank you for your detailed evaluation of your stay at Boutique Hotel Teatro. We appreciate your positive remarks as well as your constructive observations, which have been noted as part of our ongoing quality improvement.
-
-Kind regards,
-Management — Boutique Hotel Teatro`,
-                        negative: `We acknowledge receipt of your comments regarding your recent stay at Boutique Hotel Teatro and extend our sincere apologies for the inconveniences encountered.
-
-The matters raised have been referred to the relevant departments for immediate action. We hope to regain your confidence on a future occasion.
-
-Yours sincerely,
-Management — Boutique Hotel Teatro`
-                    },
-                    short: {
-                        positive: `Thank you so much for your great review! We're thrilled you enjoyed your stay at Boutique Hotel Teatro and hope to see you again soon.
-
-Best regards,
-Boutique Hotel Teatro Team`,
-                        mixed: `Thank you for your feedback and helpful suggestions! We're glad you enjoyed your stay and hope to welcome you back to Angra do Heroísmo.
-
-Best regards,
-Boutique Hotel Teatro Team`,
-                        negative: `Thank you for your feedback. We're sorry your stay wasn't perfect and are already addressing the points raised. We hope to welcome you back.
-
-Regards,
-Boutique Hotel Teatro Management`
-                    },
-                    empathetic: {
-                        positive: `We are truly grateful to know that you felt so well cared for at Boutique Hotel Teatro. Our guests' comfort and happiness mean everything to us, and knowing you left Terceira Island with wonderful memories is our greatest reward.
-
-We will always be here to welcome you back with the same care.
-
-With warm appreciation,
-The Boutique Hotel Teatro Team`,
-                        mixed: `We completely understand the points you shared and truly appreciate your constructive perspective. Feedback like yours helps us grow and refine every detail of our hospitality.
-
-We hope to welcome you back again and exceed all your expectations.
-
-With appreciation,
-The Boutique Hotel Teatro Team`,
-                        negative: `We are deeply sorry for the disappointment you experienced during your stay and fully understand your frustration. Please accept our heartfelt apologies for falling short of your expectations.
-
-Your feedback is essential for us to improve, and we would truly value another opportunity to restore your trust.
-
-With sincere regards,
-Management — Boutique Hotel Teatro`
-                    }
-                },
-                it: {
-                    boutique: {
-                        positive: `La ringraziamo di cuore per aver condiviso la sua splendida recensione sul suo soggiorno presso il Boutique Hotel Teatro. Siamo lieti che abbia apprezzato la sua esperienza con noi${mentionsLocation ? ', in particolare la nostra posizione centrale ad Angra do Heroísmo' : ''}${mentionsBreakfast ? ' e la nostra colazione' : ''}.
-
-${mentionsStaff ? 'Condivideremo con grande piacere le sue parole con tutto il nostro team.
-
-' : ''}Speriamo di poterla accogliere nuovamente molto presto sull'Isola di Terceira.
-
-Cordiali saluti,
-Il Team del Boutique Hotel Teatro`,
-                        mixed: `La ringraziamo per aver recensito il suo soggiorno al Boutique Hotel Teatro. Siamo felici che abbia apprezzato diversi aspetti della struttura e facciamo tesoro dei suoi suggerimenti per migliorare ulteriormente i nostri servizi.
-
-Speriamo di riaverla presto nostro ospite ad Angra do Heroísmo.
-
-Cordiali saluti,
-La Direzione — Boutique Hotel Teatro`,
-                        negative: `La ringraziamo per il suo riscontro sul soggiorno presso il Boutique Hotel Teatro. Ci dispiace sinceramente che la sua esperienza non sia stata all'altezza delle sue aspettative.
-
-Prendiamo molto seriamente ogni segnalazione e stiamo già intervenendo sui punti evidenziati. Ci auguriamo di poterla accogliere nuovamente in futuro.
-
-Cordiali saluti,
-La Direzione — Boutique Hotel Teatro`
-                    },
-                    warm: {
-                        positive: `Che gioia leggere le sue parole! Grazie infinite per averci scelto e per aver condiviso tanto entusiasmo sul suo soggiorno al Boutique Hotel Teatro${mentionsBreakfast ? ' e sulla nostra colazione' : ''}.
-
-${mentionsStaff ? 'Tutto lo staff è stato felicissimo del suo complimento — ospitarla è stato un vero piacere!
-
-' : ''}Le nostre porte saranno sempre aperte per il suo prossimo ritorno a Terceira.
-
-Un caro saluto da tutto lo staff,
-Boutique Hotel Teatro`,
-                        mixed: `Grazie di cuore per la sua visita e per la sincerità del suo commento! Siamo felici che abbia apprezzato molti momenti del soggiorno e abbiamo già annotato i suoi consigli per rendere la prossima volta ancora più speciale.
-
-A presto ad Angra do Heroísmo!
-
-Con affetto,
-Il Team del Boutique Hotel Teatro`,
-                        negative: `Grazie per averci scritto con tanta schiettezza. Siamo davvero dispiaciuti che non tutto sia andato per il meglio durante il suo soggiorno al Boutique Hotel Teatro.
-
-Teniamo moltissimo al benessere dei nostri ospiti e speriamo di poterla riaccogliere presto per offrirle un'esperienza impeccabile.
-
-Un cordiale saluto,
-Il Team del Boutique Hotel Teatro`
-                    },
-                    formal: {
-                        positive: `La Direzione del Boutique Hotel Teatro ringrazia sentitamente per l'eccellente valutazione assegnata al suo recente soggiorno. È per noi motivo di orgoglio sapere che la struttura e i servizi abbiano pienamente soddisfatto le sue aspettative.
-
-Restiamo a sua completa disposizione per futuri soggiorni sull'Isola di Terceira.
-
-Distinti saluti,
-La Direzione — Boutique Hotel Teatro`,
-                        mixed: `La ringraziamo per la dettagliata valutazione del suo soggiorno presso il Boutique Hotel Teatro. Apprezziamo gli aspetti positivi evidenziati così come le sue osservazioni, utili al nostro continuo miglioramento.
-
-Cordiali saluti,
-La Direzione — Boutique Hotel Teatro`,
-                        negative: `Prendiamo atto delle sue osservazioni relative al recente soggiorno presso il Boutique Hotel Teatro e porgiamo le nostre più sincere scuse per i disagi riscontrati.
-
-Abbiamo già provveduto a segnalare quanto accaduto ai reparti competenti. Auspichiamo di poterla accogliere nuovamente in futuro.
-
-Distinti saluti,
-La Direzione — Boutique Hotel Teatro`
-                    },
-                    short: {
-                        positive: `Grazie mille per la splendida recensione! Siamo felici che abbia apprezzato il soggiorno al Boutique Hotel Teatro. A presto!
-
-Cordiali saluti,
-Team Boutique Hotel Teatro`,
-                        mixed: `Grazie per il suo feedback e per i preziosi consigli! Siamo contenti che abbia apprezzato il soggiorno e speriamo di rivederla presto.
-
-Cordiali saluti,
-Team Boutique Hotel Teatro`,
-                        negative: `Grazie per il suo riscontro. Ci scusiamo se il soggiorno non è stato perfetto e stiamo già intervenendo sui punti segnalati.
-
-Cordiali saluti,
-Direzione Boutique Hotel Teatro`
-                    },
-                    empathetic: {
-                        positive: `Siamo profondamente grati nel sapere che si sia sentito/a così ben accolto/a al Boutique Hotel Teatro. Il benessere di ogni ospite è la nostra priorità assoluta e sapere che porta con sé un bel ricordo di Terceira ci riempie di gioia.
-
-Saremo sempre qui ad accoglierla con la stessa cura.
-
-Con stima,
-Il Team del Boutique Hotel Teatro`,
-                        mixed: `Comprendiamo perfettamente i punti che ha condiviso e apprezziamo molto il modo costruttivo con cui ha valutato il soggiorno. Il punto di vista dei nostri ospiti è fondamentale per crescere ogni giorno.
-
-Speriamo di riaverla presto con noi e superare ogni aspettativa.
-
-Con stima,
-Il Team del Boutique Hotel Teatro`,
-                        negative: `Siamo profondamente dispiaciuti per il disagio vissuto durante il suo soggiorno e comprendiamo pienamente la sua delusione. Le porgiamo le nostre più sentite scuse per non essere stati all'altezza delle sue aspettative.
-
-Ci auguriamo davvero di avere una nuova occasione per riconquistare la sua fiducia.
-
-Con sincera stima,
-La Direzione — Boutique Hotel Teatro`
-                    }
-                },
-                es: {
-                    boutique: {
-                        positive: `Muchas gracias por compartir su excelente valoración tras su estancia en el Boutique Hotel Teatro. Nos alegra saber que disfrutó de su visita${mentionsLocation ? ', especialmente de nuestra ubicación en Angra do Heroísmo' : ''}${mentionsBreakfast ? ' y de nuestro desayuno' : ''}.
-
-Será un placer volver a darle la bienvenida en su próximo viaje a la Isla Terceira.
-
-Atentamente,
-El Equipo de Boutique Hotel Teatro`,
-                        mixed: `Gracias por compartir su opinión sobre su estancia en el Boutique Hotel Teatro. Agradecemos tanto sus palabras positivas como sus sugerencias de mejora.
-
-Esperamos volver a recibirle pronto.
-
-Atentamente,
-La Dirección — Boutique Hotel Teatro`,
-                        negative: `Gracias por hacernos llegar sus comentarios sobre su estancia en el Boutique Hotel Teatro. Lamentamos sinceramente que su experiencia no haya cumplido con sus expectativas.
-
-Estamos revisando internamente lo ocurrido para seguir mejorando. Esperamos tener la oportunidad de recibirle nuevamente.
-
-Atentamente,
-La Dirección — Boutique Hotel Teatro`
-                    },
-                    warm: {
-                        positive: `¡Qué alegría leer sus palabras! Muchas gracias por elegirnos y por compartir tanto cariño sobre su estancia en el Boutique Hotel Teatro. ¡Esperamos verle muy pronto de vuelta en Terceira!
-
-Un cordial saludo,
-El Equipo de Boutique Hotel Teatro`,
-                        mixed: `¡Muchas gracias por su visita y por su sinceridad! Nos alegra que disfrutara de su estancia y ya hemos tomado nota de sus consejos para la próxima vez.
-
-¡Hasta pronto!
-El Equipo de Boutique Hotel Teatro`,
-                        negative: `Muchas gracias por escribirnos con tanta franqueza. Sentimos mucho que no todo saliera perfecto durante su estancia y esperamos poder recibirle de nuevo para ofrecerle la mejor experiencia.
-
-Un saludo cordial,
-El Equipo de Boutique Hotel Teatro`
-                    },
-                    formal: {
-                        positive: `La Dirección del Boutique Hotel Teatro agradece sinceramente su excelente puntuación. Es un honor saber que nuestras instalaciones y servicios cumplieron plenamente con sus expectativas.
-
-Atentamente,
-La Dirección — Boutique Hotel Teatro`,
-                        mixed: `Agradecemos su detallada valoración sobre su estancia en el Boutique Hotel Teatro. Tomamos buena nota de sus observaciones para nuestra mejora continua.
-
-Atentamente,
-La Dirección — Boutique Hotel Teatro`,
-                        negative: `Acusamos recibo de sus comentarios sobre su estancia en el Boutique Hotel Teatro y le presentamos nuestras más sinceras disculpas por los inconvenientes ocasionados.
-
-Atentamente,
-La Dirección — Boutique Hotel Teatro`
-                    },
-                    short: {
-                        positive: `¡Muchas gracias por su excelente reseña! Nos alegra que disfrutara del Boutique Hotel Teatro. ¡Hasta pronto!
-
-Saludos,
-Equipo Boutique Hotel Teatro`,
-                        mixed: `¡Gracias por su comentario y sugerencias! Esperamos volver a recibirle pronto en Angra do Heroísmo.
-
-Saludos,
-Equipo Boutique Hotel Teatro`,
-                        negative: `Gracias por sus comentarios. Lamentamos los inconvenientes y ya estamos trabajando en ello.
-
-Saludos,
-Dirección Boutique Hotel Teatro`
-                    },
-                    empathetic: {
-                        positive: `Nos emociona saber que se sintió tan bien atendido/a en el Boutique Hotel Teatro. El bienestar de nuestros huéspedes es nuestra mayor prioridad.
-
-Con estima,
-El Equipo de Boutique Hotel Teatro`,
-                        mixed: `Comprendemos perfectamente sus observaciones y agradecemos mucho su visión constructiva para seguir mejorando cada día.
-
-Con estima,
-El Equipo de Boutique Hotel Teatro`,
-                        negative: `Lamentamos profundamente las molestias sufridas durante su estancia y comprendemos su malestar. Le pedimos sinceras disculpas y esperamos poder recuperar su confianza en el futuro.
-
-Con sincera estima,
-La Dirección — Boutique Hotel Teatro`
-                    }
-                },
-                fr: {
-                    boutique: {
-                        positive: `Un grand merci d'avoir partagé votre avis suite à votre séjour au Boutique Hotel Teatro. Nous sommes ravis que vous ayez apprécié votre expérience parmi nous${mentionsLocation ? ', notamment notre emplacement au cœur d'Angra do Heroísmo' : ''}.
-
-Ce sera un plaisir de vous accueillir à nouveau sur l'île de Terceira.
-
-Cordialement,
-L'Équipe du Boutique Hotel Teatro`,
-                        mixed: `Merci d'avoir pris le temps d'évaluer votre séjour au Boutique Hotel Teatro. Nous prenons bonne note de vos remarques constructives afin d'améliorer continuellement nos services.
-
-Au plaisir de vous revoir prochainement.
-
-Cordialement,
-La Direction — Boutique Hotel Teatro`,
-                        negative: `Nous vous remercions pour votre retour concernant votre séjour au Boutique Hotel Teatro et regrettons sincèrement que celui-ci n'ait pas été à la hauteur de vos attentes.
-
-Soyez assuré(e) que vos remarques ont été prises en compte avec la plus grande attention.
-
-Cordialement,
-La Direction — Boutique Hotel Teatro`
-                    },
-                    warm: {
-                        positive: `Quelle joie de lire votre message ! Merci infiniment pour votre visite au Boutique Hotel Teatro. Au plaisir de vous revoir très bientôt à Terceira !
-
-Chaleureusement,
-L'Équipe du Boutique Hotel Teatro`,
-                        mixed: `Un grand merci pour votre visite et votre franchise ! Nous avons bien noté vos suggestions pour rendre votre prochain séjour encore plus agréable.
-
-À très bientôt !
-L'Équipe du Boutique Hotel Teatro`,
-                        negative: `Merci pour votre retour sincère. Nous sommes vraiment désolés que tout n'ait pas été parfait et espérons avoir le plaisir de vous accueillir à nouveau dans de meilleures conditions.
-
-Bien cordialement,
-L'Équipe du Boutique Hotel Teatro`
-                    },
-                    formal: {
-                        positive: `La Direction du Boutique Hotel Teatro vous remercie vivement pour votre excellente évaluation. Nous restons à votre entière disposition pour vos prochains séjours.
-
-Veuillez agréer nos salutations distinguées,
-La Direction — Boutique Hotel Teatro`,
-                        mixed: `Nous vous remercions pour votre évaluation détaillée et prenons bonne note de vos observations dans le cadre de notre démarche qualité.
-
-Cordialement,
-La Direction — Boutique Hotel Teatro`,
-                        negative: `Nous accusons réception de vos remarques concernant votre récent séjour et vous prions d'accepter nos sincères excuses pour les désagréments rencontrés.
-
-Salutations distinguées,
-La Direction — Boutique Hotel Teatro`
-                    },
-                    short: {
-                        positive: `Merci beaucoup pour votre superbe avis ! Nous sommes ravis que votre séjour vous ait plu. À très bientôt !
-
-Cordialement,
-Équipe Boutique Hotel Teatro`,
-                        mixed: `Merci pour votre avis et vos suggestions ! Au plaisir de vous revoir à Angra do Heroísmo.
-
-Cordialement,
-Équipe Boutique Hotel Teatro`,
-                        negative: `Merci pour votre retour. Nous sommes désolés pour ces désagréments et faisons le nécessaire.
-
-Cordialement,
-Direction Boutique Hotel Teatro`
-                    },
-                    empathetic: {
-                        positive: `Nous sommes profondément touchés de savoir que vous vous êtes senti(e) si bien accueilli(e) au Boutique Hotel Teatro. Votre bien-être est notre priorité.
-
-Avec toute notre estime,
-L'Équipe du Boutique Hotel Teatro`,
-                        mixed: `Nous comprenons parfaitement vos remarques et vous remercions pour votre regard constructif qui nous aide à progresser chaque jour.
-
-Avec toute notre estime,
-L'Équipe du Boutique Hotel Teatro`,
-                        negative: `Nous regrettons profondément la déception ressentie lors de votre séjour et comprenons votre mécontentement. Veuillez accepter nos excuses les plus sincères.
-
-Avec toute notre estime,
-La Direction — Boutique Hotel Teatro`
-                    }
-                }
-            };
-
-            const langObj = greeting[lang] || greeting.pt;
-            const headLine = langObj[tone] || langObj.boutique;
-            const bodySet = (bodies[lang] || bodies.pt)[tone] || (bodies[lang] || bodies.pt).boutique;
-            const bodyText = bodySet[sentiment] || bodySet.positive;
-
-            document.getElementById('revOutputText').value = `${headLine}
-
-${bodyText}`;
+            const reply = (templates[lang] || templates.pt)[sentiment] || templates.pt.positive;
+            document.getElementById('revOutputText').value = reply;
         }
 
         async function copyReviewReply() {
