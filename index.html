@@ -113,13 +113,17 @@
                     <i data-lucide="star" class="w-4 h-4"></i>
                     <span>AI Review Responder</span>
                 </button>
+                <button onclick="switchToolTab('events')" id="tabBtn-events" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent">
+                    <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                    <span>Eventos Terceira</span>
+                </button>
             </div>
         </div>
 
         <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
             <!-- MINI-APP 1: FOLHA DE PEQUENOS-ALMOÇOS -->
-            <section id="toolPanel-breakfast" class="tool-panel space-y-6">
+            <section id="toolPanel-breakfast" class="tool-panel max-w-2xl mx-auto space-y-6">
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
                         <div class="flex items-center gap-3">
@@ -200,7 +204,7 @@
             </section>
 
             <!-- MINI-APP 2: EXTRATOR DE EMAILS (TRADUZIDO EM PORTUGUÊS) -->
-            <section id="toolPanel-email" class="tool-panel hidden space-y-6">
+            <section id="toolPanel-email" class="tool-panel hidden max-w-2xl mx-auto space-y-6">
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
                     <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
                         <div class="flex items-center gap-3">
@@ -347,7 +351,7 @@
             </section>
 
             <!-- MINI-APP 4: AI REVIEW RESPONDER -->
-            <section id="toolPanel-review" class="tool-panel hidden space-y-6">
+            <section id="toolPanel-review" class="tool-panel hidden max-w-2xl mx-auto space-y-6">
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
                     <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
                         <div class="flex items-center gap-3">
@@ -419,6 +423,57 @@
                             </button>
                         </div>
                         <textarea id="revOutputText" rows="6" placeholder="A resposta personalizada do Boutique Hotel Teatro aparecerá aqui..." class="w-full p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-800 dark:text-slate-100 leading-relaxed outline-none"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MINI-APP 5: EVENTOS ILHA TERCEIRA (COMPACTA) -->
+            <section id="toolPanel-events" class="tool-panel hidden max-w-2xl mx-auto space-y-6">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-amber-400">
+                                <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">Agenda de Eventos — Terceira</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Eventos culturais, festas e sugestões para partilhar com os hóspedes.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <a href="https://www.exploreterceira.com/eventos" target="_blank" rel="noopener noreferrer" title="Agenda Explore Terceira" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500/20 text-slate-700 dark:text-amber-400 text-xs font-semibold flex items-center gap-1 transition-colors">
+                                <span>Agenda Oficial</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Form Rápido Novo Evento -->
+                    <form onsubmit="addBhtEvent(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4">
+                        <input type="date" id="evDateInput" required class="sm:col-span-4 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-xs">
+                        <input type="text" id="evTitleInput" required placeholder="Nome do evento (ex: Concerto Teatro Angrense)" class="sm:col-span-5 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-xs">
+                        <input type="text" id="evLocInput" placeholder="Local / Hora (ex: 21:30)" class="sm:col-span-3 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-xs">
+                        <div class="sm:col-span-12 flex justify-end mt-1">
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span>Adicionar Evento</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Lista de Eventos -->
+                    <div id="bhtEventsList" class="space-y-2 max-h-60 overflow-y-auto mb-4"></div>
+
+                    <!-- Resumo para Hóspedes -->
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sugestão de Eventos (PT) — Pronto a Copiar</label>
+                            <button type="button" onclick="copyEventsSummary()" class="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Copiar Lista</span>
+                            </button>
+                        </div>
+                        <textarea id="evSummaryOutput" readonly rows="4" class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 leading-relaxed outline-none"></textarea>
                     </div>
                 </div>
             </section>
@@ -623,6 +678,10 @@
 
             // Inicializa Meteorologia
             loadWeatherHub();
+
+            // Inicializa Eventos Terceira
+            loadBhtEvents();
+            renderBhtEvents();
 
             // Inicializa Digital Hub
             loadProjects();
@@ -1738,6 +1797,109 @@
             if (!txt) return;
             await navigator.clipboard.writeText(txt);
             showToast("Resposta copiada para a área de transferência!");
+        }
+
+        /* =========================================================================
+           5B. MINI-APP 5: EVENTOS ILHA TERCEIRA
+           ========================================================================= */
+        const EVENTS_KEY = 'bht_terceira_events_v1';
+        let bhtEvents = [];
+
+        function getDefaultTerceiraEvents() {
+            const today = new Date();
+            const fmt = (d) => d.toISOString().slice(0, 10);
+            const d1 = new Date(today); d1.setDate(today.getDate() + 1);
+            const d2 = new Date(today.getDate() + 3);
+            return [
+                { id: 'ev-1', date: fmt(today), title: 'Visita Guiada ao Centro Histórico (UNESCO)', loc: 'Praça Velha • 10:30' },
+                { id: 'ev-2', date: fmt(d1), title: 'Espetáculo Cultural no Teatro Angrense', loc: 'Angra do Heroísmo • 21:30' },
+                { id: 'ev-3', date: fmt(d2), title: 'Prova de Vinhos Verdelho & Queijo Vaquinha', loc: 'Biscoitos / Cinco Ribeiras • 16:00' }
+            ];
+        }
+
+        function loadBhtEvents() {
+            try {
+                const raw = localStorage.getItem(EVENTS_KEY);
+                bhtEvents = raw ? JSON.parse(raw) : getDefaultTerceiraEvents();
+            } catch (e) {
+                bhtEvents = getDefaultTerceiraEvents();
+            }
+            const dateInp = document.getElementById('evDateInput');
+            if (dateInp && !dateInp.value) {
+                dateInp.value = new Date().toISOString().slice(0, 10);
+            }
+        }
+
+        function persistBhtEvents() {
+            localStorage.setItem(EVENTS_KEY, JSON.stringify(bhtEvents));
+        }
+
+        function addBhtEvent(e) {
+            e.preventDefault();
+            const date = document.getElementById('evDateInput').value;
+            const title = document.getElementById('evTitleInput').value.trim();
+            const loc = document.getElementById('evLocInput').value.trim() || 'Angra do Heroísmo';
+            if (!date || !title) return;
+
+            bhtEvents.push({ id: 'ev-' + Date.now(), date, title, loc });
+            bhtEvents.sort((a, b) => a.date.localeCompare(b.date));
+            persistBhtEvents();
+            renderBhtEvents();
+
+            document.getElementById('evTitleInput').value = '';
+            document.getElementById('evLocInput').value = '';
+            showToast('Evento adicionado à agenda!');
+        }
+
+        function deleteBhtEvent(id) {
+            bhtEvents = bhtEvents.filter(ev => ev.id !== id);
+            persistBhtEvents();
+            renderBhtEvents();
+        }
+
+        function formatEventDatePt(isoDate) {
+            if (!isoDate) return '';
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            return `${parts[2]}/${parts[1]}`;
+        }
+
+        function renderBhtEvents() {
+            const listEl = document.getElementById('bhtEventsList');
+            const summaryEl = document.getElementById('evSummaryOutput');
+            if (!listEl || !summaryEl) return;
+
+            if (bhtEvents.length === 0) {
+                listEl.innerHTML = `<div class="text-center text-xs text-slate-400 py-6">Nenhum evento agendado. Adicione acima para gerar a lista.</div>`;
+                summaryEl.value = '';
+                return;
+            }
+
+            listEl.innerHTML = bhtEvents.map(ev => `
+                <div class="flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 px-3 py-2 rounded-xl text-xs">
+                    <div class="min-w-0">
+                        <span class="inline-block px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold mr-1.5">${escapeHtml(formatEventDatePt(ev.date))}</span>
+                        <span class="font-bold text-slate-800 dark:text-white">${escapeHtml(ev.title)}</span>
+                        <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(ev.loc)}</div>
+                    </div>
+                    <button type="button" onclick="deleteBhtEvent('${ev.id}')" class="p-1 text-rose-500 hover:bg-rose-500/10 rounded-lg font-bold shrink-0" title="Remover">&times;</button>
+                </div>
+            `).join('');
+
+            const lines = bhtEvents.map(ev => `- ${formatEventDatePt(ev.date)}: ${ev.title} (${ev.loc})`);
+            summaryEl.value = `Sugestões de eventos na Ilha Terceira durante a sua estadia:
+${lines.join('
+')}`;
+        }
+
+        async function copyEventsSummary() {
+            const txt = document.getElementById('evSummaryOutput').value;
+            if (!txt) {
+                showToast('Nenhum evento para copiar.');
+                return;
+            }
+            await navigator.clipboard.writeText(txt);
+            showToast('Agenda de eventos copiada!');
         }
 
         /* =========================================================================
