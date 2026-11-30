@@ -1887,9 +1887,7 @@
             `).join('');
 
             const lines = bhtEvents.map(ev => `- ${formatEventDatePt(ev.date)}: ${ev.title} (${ev.loc})`);
-            summaryEl.value = `Sugestões de eventos na Ilha Terceira durante a sua estadia:
-${lines.join('
-')}`;
+            summaryEl.value = `Sugestões de eventos na Ilha Terceira durante a sua estadia:\n${lines.join('\n')}`;
         }
 
         async function copyEventsSummary() {
