@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boutique Hotel Teatro — Digital Hub</title>
+    <title>Boutique Hotel Teatro — Suite Operacional &amp; Digital Hub</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- DOCX Generator & Tesseract OCR -->
+    <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+    <script src="https://unpkg.com/tesseract.js@5.1.0/dist/tesseract.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -35,104 +38,440 @@
             }
         }
     </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased min-h-screen flex flex-col">
 
     <!-- Top Navigation Bar -->
-    <nav class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <nav class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-slate-950/90 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <!-- Brand / Logo -->
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3 shrink-0">
                 <div class="w-9 h-9 rounded-xl bg-neutral-950 border border-amber-500/40 flex items-center justify-center p-1 shadow-md shadow-amber-500/10 overflow-hidden">
                     <img id="navLogoImg" src="BHT_Gold_400x-100-removebg-preview.jpg" alt="Logótipo Boutique Hotel Teatro" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
                     <span class="hidden font-display font-bold text-xs text-amber-400">BHT</span>
                 </div>
-                <span class="font-display font-bold text-base sm:text-lg tracking-tight hidden sm:inline-block">Boutique Hotel Teatro</span>
+                <div class="hidden sm:block">
+                    <span class="font-display font-bold text-base tracking-tight block leading-none text-slate-900 dark:text-white">Boutique Hotel Teatro</span>
+                    <span class="text-[10px] uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold">Suite &amp; Digital Hub</span>
+                </div>
+            </div>
+
+            <!-- Main Navigation Switcher (2 Pages) -->
+            <div class="flex items-center bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
+                <button id="navBtnTools" onclick="switchMainPage('tools')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-amber-600 text-white shadow-sm">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    <span>Ferramentas Diárias</span>
+                </button>
+                <button id="navBtnHub" onclick="switchMainPage('hub')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                    <span>Sites &amp; Web Apps</span>
+                </button>
             </div>
 
             <!-- Right Actions -->
-            <div class="flex items-center gap-2 sm:gap-3">
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <!-- Change Logo Trigger -->
-                <label for="logoFileInput" title="Carregar novo logótipo" class="cursor-pointer p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-2 text-sm font-medium">
+                <label for="logoFileInput" title="Carregar novo logótipo" class="cursor-pointer p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5 text-xs font-medium">
                     <i data-lucide="image-plus" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
-                    <span class="hidden md:inline">Logótipo</span>
+                    <span class="hidden lg:inline">Logótipo</span>
                     <input type="file" id="logoFileInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
                 </label>
-
-                <!-- Export JSON/HTML Modal Trigger -->
-                <button onclick="openExportModal()" title="Exportar configuração" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-2 text-sm font-medium">
-                    <i data-lucide="download" class="w-4 h-4"></i>
-                    <span class="hidden md:inline">Exportar</span>
-                </button>
 
                 <!-- Theme Toggle -->
                 <button id="themeToggle" onclick="toggleTheme()" aria-label="Alternar tema" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                     <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
                     <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
                 </button>
-
-                <!-- Add Project Button -->
-                <button onclick="openProjectModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 active:scale-[0.98] text-white font-medium text-sm shadow-sm shadow-amber-600/20 transition-all flex items-center gap-2">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
-                    <span>Adicionar Projeto</span>
-                </button>
             </div>
         </div>
     </nav>
 
-    <!-- Hero / Brand Header -->
-    <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6 w-full">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-amber-500/20 shadow-sm relative overflow-hidden">
-            <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/10 dark:bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-yellow-600/10 dark:bg-yellow-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- ===================================================================== -->
+    <!-- PÁGINA 1: FERRAMENTAS OPERACIONAIS (4 MINI-APPS INTEGRADAS)           -->
+    <!-- ===================================================================== -->
+    <div id="pageTools" class="flex-1 w-full">
+        <!-- Mini-Apps Sub-Navigation -->
+        <div class="bg-white dark:bg-slate-900/60 border-b border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <button onclick="switchToolTab('breakfast')" id="tabBtn-breakfast" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                    <i data-lucide="coffee" class="w-4 h-4"></i>
+                    <span>Folha de Pequenos-almoços</span>
+                </button>
+                <button onclick="switchToolTab('email')" id="tabBtn-email" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span>Extrator de Emails</span>
+                </button>
+                <button onclick="switchToolTab('weather')" id="tabBtn-weather" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent">
+                    <i data-lucide="sun" class="w-4 h-4"></i>
+                    <span>Meteorologia Angra</span>
+                </button>
+                <button onclick="switchToolTab('review')" id="tabBtn-review" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent">
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                    <span>AI Review Responder</span>
+                </button>
+            </div>
+        </div>
 
-            <div class="relative flex flex-col sm:flex-row items-center gap-6">
-                <!-- Official Gold Crest Logo -->
-                <div class="relative shrink-0 group">
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-neutral-950 p-2 border border-amber-500/40 shadow-xl shadow-black/20 flex items-center justify-center overflow-hidden">
-                        <img id="heroLogoImg" src="BHT_Gold_400x-100-removebg-preview.jpg" alt="Logótipo Boutique Hotel Teatro" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('heroLogoFallback').classList.remove('hidden');">
-                        <div id="heroLogoFallback" class="hidden flex flex-col items-center justify-center text-center select-none">
-                            <span class="text-[8px] tracking-[0.2em] text-amber-300/90 uppercase font-semibold">Boutique</span>
-                            <span class="font-display font-extrabold text-2xl bg-gradient-to-b from-amber-200 via-amber-400 to-yellow-600 bg-clip-text text-transparent leading-none my-0.5">TH</span>
-                            <span class="text-[7px] tracking-[0.15em] text-amber-300/90 uppercase font-semibold">Hotel Teatro</span>
+        <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+            <!-- MINI-APP 1: FOLHA DE PEQUENOS-ALMOÇOS -->
+            <section id="toolPanel-breakfast" class="tool-panel space-y-6">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-amber-400">
+                                <i data-lucide="coffee" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Folha de Pequenos-almoços</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Cole o screenshot do relatório (Saídas + In House) ou adicione quartos manualmente.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="pasteBreakfastClipboard()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-white font-semibold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition-all">
+                                <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
+                                <span>Colar Screenshot (Ctrl + V)</span>
+                            </button>
+                            <button onclick="document.getElementById('bfFileInput').click()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm transition-colors">
+                                Ficheiro...
+                            </button>
+                            <input type="file" id="bfFileInput" accept="image/*" class="hidden" onchange="handleBfFileUpload(event)">
+                        </div>
+                    </div>
+
+                    <div id="bfStatusMsg" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-medium"></div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Data no Cabeçalho (PT)</label>
+                            <input type="text" id="bfDateHeader" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Posição na Folha A4 (Poupança de Papel)</label>
+                            <select id="bfSheetPosition" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm font-medium">
+                                <option value="left">1. Esquerda</option>
+                                <option value="center">2. Centro</option>
+                                <option value="right">3. Direita</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Lista Quartos -->
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Quartos &amp; Paxs (Saídas + In House)</label>
+                            <button onclick="clearBfRooms()" class="text-xs text-rose-500 hover:underline font-medium">Limpar lista</button>
+                        </div>
+                        <div id="bfRoomsList" class="bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 min-h-[120px] max-h-64 overflow-y-auto space-y-2"></div>
+                    </div>
+
+                    <!-- Adicionar Quarto Manualmente -->
+                    <div class="flex flex-wrap sm:flex-nowrap gap-2 mb-6">
+                        <input type="text" id="bfNewRoomNum" placeholder="Nº Quarto (ex: 18)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
+                        <input type="number" id="bfNewRoomPax" placeholder="Pax (ex: 2)" min="1" class="w-28 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
+                        <button onclick="addBfRoomManual()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-semibold text-sm flex items-center gap-1.5 transition-colors">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Adicionar</span>
+                        </button>
+                    </div>
+
+                    <!-- Total & Botões de Exportação -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25">
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Total Pequenos-almoços:</span>
+                            <span id="bfTotalPaxLabel" class="font-display font-extrabold text-xl text-amber-600 dark:text-amber-400">0 paxs</span>
+                        </div>
+                        <div class="flex items-center gap-3 w-full sm:w-auto">
+                            <button onclick="printBreakfastDirect()" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors">
+                                <i data-lucide="printer" class="w-4 h-4"></i>
+                                <span>Imprimir Direto</span>
+                            </button>
+                            <button onclick="downloadBreakfastDocx()" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors">
+                                <i data-lucide="file-text" class="w-4 h-4"></i>
+                                <span>Word (.docx)</span>
+                            </button>
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <!-- Brand Title -->
-                <div class="text-center sm:text-left">
-                    <span class="inline-block px-3 py-1 mb-2.5 text-xs font-semibold tracking-wide uppercase rounded-full bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 border border-amber-200/70 dark:border-amber-500/25">
-                        Sites &amp; Web Apps
-                    </span>
-                    <h1 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
-                        Boutique Hotel Teatro - Digital Hub
-                    </h1>
+            <!-- MINI-APP 2: EXTRATOR DE EMAILS (TRADUZIDO EM PORTUGUÊS) -->
+            <section id="toolPanel-email" class="tool-panel hidden space-y-6">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Extrator de Endereços de Email</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Cole qualquer lista de hóspedes ou texto bruto para extrair e limpar todos os emails automaticamente.</p>
+                            </div>
+                        </div>
+                        <button onclick="clearEmailExtractor()" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                            Limpar tudo
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Texto ou Lista de Hóspedes</label>
+                            <textarea id="emailRawInput" oninput="extractEmailsLive()" rows="5" placeholder="Cole aqui a lista copiada do sistema de gestão (ex: João Silva 123/2026 Portugal joao@email.com...)" class="w-full p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm"></textarea>
+                        </div>
+
+                        <!-- Opções de Formato -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <div class="flex items-center gap-2">
+                                <button onclick="setEmailFormat('outlook')" id="fmtBtn-outlook" class="email-fmt-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-600 text-white">
+                                    Modo Outlook ( ; )
+                                </button>
+                                <button onclick="setEmailFormat('single')" id="fmtBtn-single" class="email-fmt-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                    Individuais (1 por linha)
+                                </button>
+                                <button onclick="setEmailFormat('gmail')" id="fmtBtn-gmail" class="email-fmt-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                    Modo Gmail ( , )
+                                </button>
+                            </div>
+
+                            <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                                <span><strong id="emailUniqueCount" class="text-amber-600 dark:text-amber-400">0</strong> emails únicos</span>
+                                <span>•</span>
+                                <span><strong id="emailDupesCount">0</strong> duplicados removidos</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Resultado Pronto a Copiar</label>
+                            <textarea id="emailOutputResult" readonly rows="5" placeholder="Os endereços de email extraídos aparecerão aqui..." class="w-full p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-800 dark:text-amber-300 outline-none"></textarea>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button onclick="copyExtractedEmails()" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm shadow-sm flex items-center gap-2 transition-colors">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                                <span>Copiar Lista de Emails</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MINI-APP 3: METEOROLOGIA ANGRA DO HEROÍSMO -->
+            <section id="toolPanel-weather" class="tool-panel hidden space-y-6">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500">
+                                <i data-lucide="sun" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Meteorologia — Ilha Terceira</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Dados em tempo real (Atlantic/Azores) com resumo pronto a enviar aos hóspedes.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <select id="weatherLocationSelect" onchange="loadWeatherHub()" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold outline-none focus:border-amber-500">
+                                <option value="38.6553,-27.2206">Angra do Heroísmo</option>
+                                <option value="38.6442,-27.2289">Monte Brasil</option>
+                                <option value="38.7322,-27.0619">Praia da Vitória</option>
+                                <option value="38.7958,-27.2583">Biscoitos</option>
+                                <option value="38.7303,-27.3208">Serra de Santa Bárbara</option>
+                            </select>
+                            <a href="https://boutiquehotelteatro.github.io/meteo/" target="_blank" rel="noopener noreferrer" title="Abrir site completo do Meteo" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500/20 text-slate-700 dark:text-amber-400 transition-colors">
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Cards Atuais -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Temperatura Atual</span>
+                            <div id="wCurrentTemp" class="font-display font-extrabold text-2xl sm:text-3xl text-amber-600 dark:text-amber-400 mt-1">--°C</div>
+                            <div id="wMinMaxTemp" class="text-xs text-slate-500 mt-1">Máx: --° • Mín: --°</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Condição</span>
+                            <div id="wCurrentDesc" class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white mt-1.5 leading-snug">A carregar...</div>
+                            <div id="wApparentTemp" class="text-xs text-slate-500 mt-1">Sensação: --°C</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Prob. Chuva</span>
+                            <div id="wRainProb" class="font-display font-extrabold text-2xl text-sky-600 dark:text-sky-400 mt-1">--%</div>
+                            <div class="text-xs text-slate-500 mt-1">Ao longo do dia</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Vento</span>
+                            <div id="wWindInfo" class="font-display font-extrabold text-xl sm:text-2xl text-emerald-600 dark:text-emerald-400 mt-1">-- km/h</div>
+                            <div class="text-xs text-slate-500 mt-1">Direção atual</div>
+                        </div>
+                    </div>
+
+                    <!-- Resumo Sintetizado em PT -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Resumo Meteorológico (PT) — Pronto a Enviar</label>
+                            <button onclick="copyWeatherSummary()" class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Copiar Resumo</span>
+                            </button>
+                        </div>
+                        <textarea id="wSummaryText" readonly rows="5" class="w-full p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-800 dark:text-slate-200 leading-relaxed outline-none"></textarea>
+                    </div>
+
+                    <!-- Previsão 7 Dias -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Previsão 7 Dias</label>
+                        <div id="wDailyContainer" class="divide-y divide-slate-100 dark:divide-slate-800/80 bg-slate-50 dark:bg-slate-950/50 rounded-2xl border border-slate-200/80 dark:border-slate-800 px-4"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MINI-APP 4: AI REVIEW RESPONDER -->
+            <section id="toolPanel-review" class="tool-panel hidden space-y-6">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                                <i data-lucide="star" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">AI Review Responder — Boutique Hotel Teatro</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Cole a avaliação do hóspede (Booking, Google, TripAdvisor) e gere uma resposta elegante e personalizada.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Nome do Hóspede (Opcional)</label>
+                            <input type="text" id="revGuestName" placeholder="Ex: Maria, John..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Idioma da Resposta</label>
+                            <select id="revLang" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
+                                <option value="auto">Detetar Automaticamente</option>
+                                <option value="pt">Português (PT)</option>
+                                <option value="en">Inglês (EN)</option>
+                                <option value="it">Italiano (IT)</option>
+                                <option value="es">Espanhol (ES)</option>
+                                <option value="fr">Francês (FR)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Tipo de Avaliação</label>
+                            <select id="revSentiment" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
+                                <option value="auto">Detetar Automaticamente</option>
+                                <option value="positive">Positiva / Excelente (9-10)</option>
+                                <option value="mixed">Mista / Sugestão de Melhoria (7-8)</option>
+                                <option value="negative">Crítica / Reclamação (&lt; 7)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Comentário do Hóspede</label>
+                        <textarea id="revInputText" rows="4" placeholder="Cole aqui o comentário deixado pelo hóspede..." class="w-full p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm"></textarea>
+                    </div>
+
+                    <div class="flex justify-end mb-5">
+                        <button onclick="generateHotelReviewReply()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-white font-semibold text-sm shadow-sm flex items-center gap-2 transition-all">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Gerar Resposta Profissional</span>
+                        </button>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Resposta Sugerida</label>
+                            <button onclick="copyReviewReply()" class="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Copiar Resposta</span>
+                            </button>
+                        </div>
+                        <textarea id="revOutputText" rows="6" placeholder="A resposta personalizada do Boutique Hotel Teatro aparecerá aqui..." class="w-full p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-800 dark:text-slate-100 leading-relaxed outline-none"></textarea>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PÁGINA 2: DIGITAL HUB (SITES & WEB APPS DO FICHEIRO ANEXADO)          -->
+    <!-- ===================================================================== -->
+    <div id="pageHub" class="hidden flex-1 w-full">
+        <!-- Hero / Brand Header -->
+        <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6 w-full">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-amber-500/20 shadow-sm relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/10 dark:bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-yellow-600/10 dark:bg-yellow-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div class="flex flex-col sm:flex-row items-center gap-6">
+                        <!-- Official Gold Crest Logo -->
+                        <div class="relative shrink-0 group">
+                            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-neutral-950 p-2 border border-amber-500/40 shadow-xl shadow-black/20 flex items-center justify-center overflow-hidden">
+                                <img id="heroLogoImg" src="BHT_Gold_400x-100-removebg-preview.jpg" alt="Logótipo Boutique Hotel Teatro" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('heroLogoFallback').classList.remove('hidden');">
+                                <div id="heroLogoFallback" class="hidden flex flex-col items-center justify-center text-center select-none">
+                                    <span class="text-[8px] tracking-[0.2em] text-amber-300/90 uppercase font-semibold">Boutique</span>
+                                    <span class="font-display font-extrabold text-2xl bg-gradient-to-b from-amber-200 via-amber-400 to-yellow-600 bg-clip-text text-transparent leading-none my-0.5">TH</span>
+                                    <span class="text-[7px] tracking-[0.15em] text-amber-300/90 uppercase font-semibold">Hotel Teatro</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Brand Title -->
+                        <div class="text-center sm:text-left">
+                            <span class="inline-block px-3 py-1 mb-2.5 text-xs font-semibold tracking-wide uppercase rounded-full bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 border border-amber-200/70 dark:border-amber-500/25">
+                                Sites &amp; Web Apps
+                            </span>
+                            <h1 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
+                                Boutique Hotel Teatro - Digital Hub
+                            </h1>
+                        </div>
+                    </div>
+
+                    <!-- Hub Actions -->
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <button onclick="openExportModal()" title="Exportar configuração" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center gap-2 text-sm font-medium">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Exportar</span>
+                        </button>
+                        <button onclick="openProjectModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 active:scale-[0.98] text-white font-medium text-sm shadow-sm shadow-amber-600/20 transition-all flex items-center gap-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Adicionar Projeto</span>
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
-    </header>
+        </header>
 
-    <!-- Main Projects Grid -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 flex-1 w-full">
-        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+        <!-- Main Projects Grid -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 flex-1 w-full">
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
 
-        <!-- Empty State -->
-        <div id="emptyState" class="hidden text-center py-20 px-4">
-            <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-4 text-amber-500">
-                <i data-lucide="folder-plus" class="w-8 h-8"></i>
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden text-center py-20 px-4">
+                <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-4 text-amber-500">
+                    <i data-lucide="folder-plus" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">Nenhum projeto encontrado</h3>
+                <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Adicione um novo site ou uma nova aplicação web para começar.</p>
+                <button onclick="openProjectModal()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-medium transition-colors">
+                    Adicionar Projeto
+                </button>
             </div>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">Nenhum projeto encontrado</h3>
-            <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Adicione um novo site ou uma nova aplicação web para começar.</p>
-            <button onclick="openProjectModal()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-medium transition-colors">
-                Adicionar Projeto
-            </button>
-        </div>
-    </main>
+        </main>
+    </div>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-950 py-8 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
-            <p>© <span id="year"></span> Boutique Hotel Teatro - Digital Hub — Todos os direitos reservados.</p>
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-950 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p>© <span id="year"></span> Boutique Hotel Teatro — Suite Operacional &amp; Digital Hub.</p>
             <div class="flex items-center gap-4">
                 <button onclick="resetDemoData()" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors underline decoration-dotted">
                     Restaurar projetos de demonstração
@@ -141,7 +480,7 @@
         </div>
     </footer>
 
-    <!-- Modal: Adicionar / Editar Projeto -->
+    <!-- Modal: Adicionar / Editar Projeto (Digital Hub) -->
     <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
@@ -238,53 +577,68 @@
     </div>
 
     <script>
-        const DEFAULT_PROJECTS = [
-            {
-                id: 'proj-1',
-                title: 'Boutique Hotel Teatro — Site Oficial',
-                category: 'Sites Web',
-                url: 'https://boutiquehotelteatro.example.pt',
-                description: 'Site oficial da unidade hoteleira com apresentação das suítes, galeria fotográfica imersiva e motor de reservas diretas.',
-                tags: ['Hotelaria', 'Reservas', 'Luxury UI'],
-                theme: 'amber',
-                image: ''
-            },
-            {
-                id: 'proj-2',
-                title: 'Digital Concierge & Guest App',
-                category: 'Web App',
-                url: 'https://concierge.boutiquehotelteatro.example.pt',
-                description: 'Aplicação web dedicada aos hóspedes para check-in digital, serviço de quartos, reserva de experiências locais e assistência imediata.',
-                tags: ['PWA', 'Experiência do Hóspede', 'Mobile First'],
-                theme: 'indigo',
-                image: ''
-            },
-            {
-                id: 'proj-3',
-                title: 'Painel de Receitas & Ocupação',
-                category: 'Web App',
-                url: 'https://analytics.boutiquehotelteatro.example.pt',
-                description: 'Painel de controlo interno para monitorizar a taxa de ocupação, tarifas dinâmicas e o desempenho dos canais de reserva.',
-                tags: ['Analítica', 'Dashboard', 'KPI'],
-                theme: 'emerald',
-                image: ''
-            }
-        ];
-
-        const STORAGE_KEY = 'bht_digital_hub_projects_v1';
+        /* =========================================================================
+           1. NAVEGAÇÃO ENTRE PÁGINAS E TEMA GLOBAL
+           ========================================================================= */
         const THEME_KEY = 'bht_digital_hub_theme_v1';
         const LOGO_KEY = 'bht_digital_hub_logo_v1';
+        const STORAGE_KEY = 'bht_digital_hub_projects_v1';
 
-        let projects = [];
-        let livePreviewIds = new Set();
+        let currentMainPage = 'tools';
+        let currentToolTab = 'breakfast';
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('year').textContent = new Date().getFullYear();
             initTheme();
             initSavedLogo();
+            
+            // Inicializa Pequenos-almoços
+            document.getElementById('bfDateHeader').value = getFormattedPtDate();
+            renderBfRooms();
+
+            // Inicializa Meteorologia
+            loadWeatherHub();
+
+            // Inicializa Digital Hub
             loadProjects();
             renderProjects();
+
+            lucide.createIcons();
         });
+
+        function switchMainPage(page) {
+            currentMainPage = page;
+            const pageTools = document.getElementById('pageTools');
+            const pageHub = document.getElementById('pageHub');
+            const btnTools = document.getElementById('navBtnTools');
+            const btnHub = document.getElementById('navBtnHub');
+
+            if (page === 'tools') {
+                pageTools.classList.remove('hidden');
+                pageHub.classList.add('hidden');
+                btnTools.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-amber-600 text-white shadow-sm';
+                btnHub.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+            } else {
+                pageTools.classList.add('hidden');
+                pageHub.classList.remove('hidden');
+                btnHub.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-amber-600 text-white shadow-sm';
+                btnTools.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+            }
+            lucide.createIcons();
+        }
+
+        function switchToolTab(tab) {
+            currentToolTab = tab;
+            document.querySelectorAll('.tool-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('toolPanel-' + tab).classList.remove('hidden');
+
+            document.querySelectorAll('.tool-tab-btn').forEach(btn => {
+                btn.className = 'tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent';
+            });
+            const activeBtn = document.getElementById('tabBtn-' + tab);
+            activeBtn.className = 'tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30';
+            lucide.createIcons();
+        }
 
         function initSavedLogo() {
             const savedLogo = localStorage.getItem(LOGO_KEY);
@@ -332,6 +686,735 @@
             lucide.createIcons();
         }
 
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        /* =========================================================================
+           2. MINI-APP 1: FOLHA DE PEQUENOS-ALMOÇOS (OCR + WORD + IMPRESSÃO)
+           ========================================================================= */
+        let bfRooms = [];
+        const DIAS_PT = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
+        const MESES_PT = ["Jan.", "Fev.", "Mar.", "Abr.", "Mai.", "Jun.", "Jul.", "Ago.", "Set.", "Out.", "Nov.", "Dez."];
+
+        function getFormattedPtDate() {
+            const now = new Date();
+            return `${DIAS_PT[now.getDay()]} - ${now.getDate()} – ${MESES_PT[now.getMonth()]}`;
+        }
+
+        function setBfStatus(msg) {
+            const el = document.getElementById('bfStatusMsg');
+            if (!msg) { el.classList.add('hidden'); return; }
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        function preprocessImageForOCR(imageSource) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    const scale = img.width < 1200 ? 2.5 : 1.5;
+                    const canvas = document.createElement("canvas");
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext("2d");
+                    ctx.fillStyle = "#FFFFFF";
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const d = imgData.data;
+                    for (let i = 0; i < d.length; i += 4) {
+                        const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                        const boosted = gray < 185 ? Math.max(0, gray * 0.6) : 255;
+                        d[i] = boosted; d[i + 1] = boosted; d[i + 2] = boosted;
+                    }
+                    ctx.putImageData(imgData, 0, 0);
+                    resolve(canvas.toDataURL("image/png"));
+                };
+                img.onerror = () => resolve(imageSource);
+                if (typeof imageSource === "string") {
+                    img.src = imageSource;
+                } else {
+                    const reader = new FileReader();
+                    reader.onload = (e) => { img.src = e.target.result; };
+                    reader.readAsDataURL(imageSource);
+                }
+            });
+        }
+
+        function parseReportText(text) {
+            const extracted = new Map();
+            const cleanText = text.replace(/\t+/g, " ").replace(/[|[\]{}()]/g, " ").replace(/ {2,}/g, " ");
+            const lines = cleanText.split(/\r?\n/);
+
+            for (let i = 0; i < lines.length; i++) {
+                const trimmed = lines[i].trim();
+                if (!trimmed) continue;
+                if (/^total/i.test(trimmed) || /^alojamento/i.test(trimmed) || /^sa[ií]das/i.test(trimmed) || /^in[\s\-]*house/i.test(trimmed) || /^entradas/i.test(trimmed)) {
+                    continue;
+                }
+
+                const matchTriple = trimmed.match(/^(\d{1,3})\s+[^\d\n]{2,}?\s+(\d)\s+(\d)\s+(\d)(?:\s|$)/);
+                if (matchTriple) {
+                    const roomNum = String(parseInt(matchTriple[1], 10));
+                    const totalRoomPax = (parseInt(matchTriple[2], 10) || 0) + (parseInt(matchTriple[3], 10) || 0) + (parseInt(matchTriple[4], 10) || 0);
+                    if (totalRoomPax > 0 && totalRoomPax < 15) {
+                        extracted.set(roomNum, (extracted.get(roomNum) || 0) + totalRoomPax);
+                        continue;
+                    }
+                }
+
+                const matchCompactTriple = trimmed.match(/^(\d{1,3})\s+[A-Za-zÀ-ÿ,\.\-\s']{3,}?\s+([1-9])00(?:\s|$)/);
+                if (matchCompactTriple) {
+                    const roomNum = String(parseInt(matchCompactTriple[1], 10));
+                    const adults = parseInt(matchCompactTriple[2], 10);
+                    if (adults > 0 && adults < 15) {
+                        extracted.set(roomNum, (extracted.get(roomNum) || 0) + adults);
+                        continue;
+                    }
+                }
+
+                const matchRoomOnly = trimmed.match(/^(\d{1,3})(?:\s+[A-Za-zÀ-ÿ,\.\-\s']+)?$/);
+                if (matchRoomOnly && i + 1 < lines.length) {
+                    const nextLine = lines[i + 1].trim();
+                    const matchNextPax = nextLine.match(/(\d)\s+(\d)\s+(\d)(?:\s|$)/);
+                    if (matchNextPax) {
+                        const roomNum = String(parseInt(matchRoomOnly[1], 10));
+                        const totalRoomPax = (parseInt(matchNextPax[1], 10) || 0) + (parseInt(matchNextPax[2], 10) || 0) + (parseInt(matchNextPax[3], 10) || 0);
+                        if (totalRoomPax > 0 && totalRoomPax < 15) {
+                            extracted.set(roomNum, (extracted.get(roomNum) || 0) + totalRoomPax);
+                            i++;
+                            continue;
+                        }
+                    }
+                }
+            }
+
+            return Array.from(extracted.entries())
+                .map(([room, pax]) => ({ room, pax }))
+                .sort((a, b) => parseInt(a.room, 10) - parseInt(b.room, 10));
+        }
+
+        async function processBfImageOCR(imageSource) {
+            if (!window.Tesseract) {
+                setBfStatus("Erro: Biblioteca OCR não carregada.");
+                return;
+            }
+            setBfStatus("A ler screenshot (OCR)... aguarde alguns segundos...");
+            try {
+                const enhanced = await preprocessImageForOCR(imageSource);
+                const worker = await Tesseract.createWorker("eng");
+                const { data: { text } } = await worker.recognize(enhanced);
+                await worker.terminate();
+
+                const parsed = parseReportText(text);
+                if (parsed.length > 0) {
+                    for (const p of parsed) {
+                        const existing = bfRooms.find(x => x.room === p.room);
+                        if (!existing) bfRooms.push(p);
+                    }
+                    bfRooms.sort((a, b) => parseInt(a.room, 10) - parseInt(b.room, 10));
+                    renderBfRooms();
+                    setBfStatus(`${parsed.length} quarto(s) lido(s) com sucesso!`);
+                } else {
+                    setBfStatus("Nenhum quarto detetado. Recorte apenas a tabela de hóspedes no print.");
+                }
+            } catch (err) {
+                console.error(err);
+                setBfStatus("Erro ao processar a imagem.");
+            }
+        }
+
+        async function pasteBreakfastClipboard() {
+            try {
+                const clipboardItems = await navigator.clipboard.read();
+                for (const item of clipboardItems) {
+                    const imgType = item.types.find(t => t.startsWith("image/"));
+                    if (imgType) {
+                        const blob = await item.getType(imgType);
+                        await processBfImageOCR(blob);
+                        return;
+                    }
+                }
+                setBfStatus("Nenhuma imagem na área de transferência. Faça primeiro o print (Win + Shift + S).");
+            } catch (err) {
+                setBfStatus("Prima Ctrl + V no teclado para colar o screenshot diretamente!");
+            }
+        }
+
+        window.addEventListener("paste", async (e) => {
+            if (currentMainPage !== 'tools' || currentToolTab !== 'breakfast') return;
+            const items = e.clipboardData?.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith("image/")) {
+                    const blob = item.getAsFile();
+                    if (blob) {
+                        await processBfImageOCR(blob);
+                        return;
+                    }
+                }
+            }
+        });
+
+        function handleBfFileUpload(event) {
+            if (event.target.files && event.target.files[0]) {
+                processBfImageOCR(event.target.files[0]);
+            }
+        }
+
+        function renderBfRooms() {
+            const container = document.getElementById("bfRoomsList");
+            const totalLabel = document.getElementById("bfTotalPaxLabel");
+            container.innerHTML = "";
+
+            let total = 0;
+            bfRooms.forEach((item, idx) => {
+                total += Number(item.pax) || 0;
+                const row = document.createElement("div");
+                row.className = "flex items-center justify-between bg-white dark:bg-slate-900 px-3.5 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800 text-sm";
+                row.innerHTML = `
+                    <span class="font-bold text-slate-800 dark:text-white">Quarto ${escapeHtml(item.room)}</span>
+                    <div class="flex items-center gap-2">
+                        <input type="number" min="1" value="${item.pax}" onchange="updateBfRoomPax(${idx}, this.value)" class="w-16 text-center px-2 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold">
+                        <span class="text-xs text-slate-500">pax</span>
+                        <button onclick="removeBfRoom(${idx})" class="p-1 text-rose-500 hover:bg-rose-500/10 rounded-lg font-bold" title="Remover">&times;</button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+
+            if (bfRooms.length === 0) {
+                container.innerHTML = `<div class="text-center text-xs text-slate-400 py-8">Nenhum quarto carregado. Cole um screenshot (Ctrl + V) ou adicione manualmente.</div>`;
+            }
+
+            totalLabel.textContent = `${total} paxs`;
+        }
+
+        function updateBfRoomPax(idx, val) {
+            bfRooms[idx].pax = Math.max(1, parseInt(val, 10) || 1);
+            renderBfRooms();
+        }
+
+        function removeBfRoom(idx) {
+            bfRooms.splice(idx, 1);
+            renderBfRooms();
+        }
+
+        function clearBfRooms() {
+            bfRooms = [];
+            renderBfRooms();
+            setBfStatus("");
+        }
+
+        function addBfRoomManual() {
+            const rInput = document.getElementById("bfNewRoomNum");
+            const pInput = document.getElementById("bfNewRoomPax");
+            const rVal = rInput.value.trim();
+            const pVal = parseInt(pInput.value, 10) || 2;
+            if (!rVal) return;
+
+            const existing = bfRooms.find(x => x.room === rVal);
+            if (existing) {
+                existing.pax += pVal;
+            } else {
+                bfRooms.push({ room: rVal, pax: pVal });
+                bfRooms.sort((a, b) => parseInt(a.room, 10) - parseInt(b.room, 10));
+            }
+            rInput.value = "";
+            pInput.value = "";
+            renderBfRooms();
+        }
+
+        function printBreakfastDirect() {
+            if (bfRooms.length === 0) {
+                showToast("Adicione pelo menos um quarto antes de imprimir.");
+                return;
+            }
+            const dateText = document.getElementById("bfDateHeader").value.trim() || getFormattedPtDate();
+            const pos = document.getElementById("bfSheetPosition").value;
+            const totalPax = bfRooms.reduce((acc, r) => acc + (Number(r.pax) || 0), 0);
+
+            let posCss = "top: 15mm; left: 12mm;";
+            if (pos === "center") posCss = "top: 15mm; left: 50%; transform: translateX(-50%);";
+            if (pos === "right") posCss = "top: 15mm; right: 12mm;";
+
+            const rowsHtml = bfRooms.map(r => `
+                <tr>
+                    <td style="width:45%;">Quarto ${escapeHtml(r.room)}</td>
+                    <td style="width:33%;">${r.pax} pax</td>
+                    <td style="width:22%;"></td>
+                </tr>
+            `).join("");
+
+            const printWin = window.open("", "_blank");
+            printWin.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Folha de Pequenos-almoços - ${escapeHtml(dateText)}</title>
+                    <style>
+                        @page { size: A4; margin: 0; }
+                        body { font-family: Arial, sans-serif; font-size: 13pt; color: #000; margin: 0; position: relative; width: 210mm; height: 297mm; }
+                        .box { position: absolute; ${posCss} }
+                        table { width: 255px; border-collapse: collapse; }
+                        td { border: 1px solid #000; padding: 14px 8px; vertical-align: middle; line-height: 1.3; }
+                        .bold { font-weight: bold; }
+                    </style>
+                </head>
+                <body>
+                    <div class="box">
+                        <table>
+                            <tr><td colspan="3" class="bold">${escapeHtml(dateText)}</td></tr>
+                            ${rowsHtml}
+                            <tr><td colspan="3" class="bold">Total: ${totalPax} paxs</td></tr>
+                        </table>
+                    </div>
+                    <script>window.onload = function() { window.print(); };<\/script>
+                </body>
+                </html>
+            `);
+            printWin.document.close();
+        }
+
+        async function downloadBreakfastDocx() {
+            if (bfRooms.length === 0) {
+                showToast("Adicione pelo menos um quarto antes de gerar o Word.");
+                return;
+            }
+            const { Document, Packer, Paragraph, Table, TableRow, TableCell, WidthType, TextRun, BorderStyle, TableAnchorType, RelativeHorizontalPosition, RelativeVerticalPosition } = window.docx;
+            const dateText = document.getElementById("bfDateHeader").value.trim() || getFormattedPtDate();
+            const pos = document.getElementById("bfSheetPosition").value;
+            const totalPax = bfRooms.reduce((acc, r) => acc + (Number(r.pax) || 0), 0);
+
+            let xPos = 680;
+            let yPos = 850;
+            if (pos === "center") { xPos = 4178; yPos = 850; }
+            if (pos === "right") { xPos = 7676; yPos = 850; }
+
+            const cellBorders = {
+                top: { style: BorderStyle.SINGLE, size: 6, color: "000000" },
+                bottom: { style: BorderStyle.SINGLE, size: 6, color: "000000" },
+                left: { style: BorderStyle.SINGLE, size: 6, color: "000000" },
+                right: { style: BorderStyle.SINGLE, size: 6, color: "000000" }
+            };
+            const cellMargins = { top: 165, bottom: 165, left: 85, right: 85 };
+
+            const tableRows = [
+                new TableRow({
+                    children: [
+                        new TableCell({
+                            columnSpan: 3,
+                            margins: cellMargins,
+                            borders: cellBorders,
+                            children: [
+                                new Paragraph({
+                                    spacing: { before: 0, after: 0 },
+                                    children: [new TextRun({ text: dateText, bold: true, font: "Arial", size: 28 })]
+                                })
+                            ]
+                        })
+                    ]
+                })
+            ];
+
+            for (const r of bfRooms) {
+                tableRows.push(
+                    new TableRow({
+                        children: [
+                            new TableCell({
+                                width: { size: 1600, type: WidthType.DXA },
+                                margins: cellMargins,
+                                borders: cellBorders,
+                                children: [
+                                    new Paragraph({
+                                        spacing: { before: 0, after: 0 },
+                                        children: [new TextRun({ text: `Quarto ${r.room}`, font: "Arial", size: 28 })]
+                                    })
+                                ]
+                            }),
+                            new TableCell({
+                                width: { size: 1100, type: WidthType.DXA },
+                                margins: cellMargins,
+                                borders: cellBorders,
+                                children: [
+                                    new Paragraph({
+                                        spacing: { before: 0, after: 0 },
+                                        children: [new TextRun({ text: `${r.pax} pax`, font: "Arial", size: 28 })]
+                                    })
+                                ]
+                            }),
+                            new TableCell({
+                                width: { size: 850, type: WidthType.DXA },
+                                margins: cellMargins,
+                                borders: cellBorders,
+                                children: [new Paragraph({ spacing: { before: 0, after: 0 }, text: "" })]
+                            })
+                        ]
+                    })
+                );
+            }
+
+            tableRows.push(
+                new TableRow({
+                    children: [
+                        new TableCell({
+                            columnSpan: 3,
+                            margins: cellMargins,
+                            borders: cellBorders,
+                            children: [
+                                new Paragraph({
+                                    spacing: { before: 0, after: 0 },
+                                    children: [new TextRun({ text: `Total: ${totalPax} paxs`, bold: true, font: "Arial", size: 28 })]
+                                })
+                            ]
+                        })
+                    ]
+                })
+            );
+
+            const doc = new Document({
+                sections: [{
+                    properties: { page: { margin: { top: 567, right: 567, bottom: 567, left: 567 } } },
+                    children: [
+                        new Table({
+                            width: { size: 3550, type: WidthType.DXA },
+                            float: {
+                                horizontalAnchor: TableAnchorType.PAGE,
+                                verticalAnchor: TableAnchorType.PAGE,
+                                relativeHorizontalPosition: RelativeHorizontalPosition.LEFT,
+                                relativeVerticalPosition: RelativeVerticalPosition.TOP,
+                                absoluteHorizontalPosition: xPos,
+                                absoluteVerticalPosition: yPos,
+                                overlap: "NEVER"
+                            },
+                            rows: tableRows
+                        })
+                    ]
+                }]
+            });
+
+            const blob = await Packer.toBlob(doc);
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `Folha de Pequenos-almoços - ${dateText.replace(/[^a-zA-Z0-9À-ÿ\- ]/g, "").trim()}.docx`;
+            link.click();
+            URL.revokeObjectURL(link.href);
+            showToast("Ficheiro Word gerado! Pode arrastar a tabela livremente.");
+        }
+
+        /* =========================================================================
+           3. MINI-APP 2: EXTRATOR DE EMAILS (PORTUGUÊS)
+           ========================================================================= */
+        let emailFormatMode = 'outlook';
+
+        function setEmailFormat(mode) {
+            emailFormatMode = mode;
+            document.querySelectorAll('.email-fmt-btn').forEach(btn => {
+                btn.className = 'email-fmt-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+            });
+            document.getElementById('fmtBtn-' + mode).className = 'email-fmt-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-600 text-white';
+            extractEmailsLive();
+        }
+
+        function extractEmailsLive() {
+            const raw = document.getElementById('emailRawInput').value || '';
+            const normalized = raw.replace(/@@+/g, '@');
+            const matches = normalized.match(/[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/g) || [];
+
+            const uniqueList = [];
+            const seen = new Set();
+            let dupes = 0;
+
+            for (const m of matches) {
+                const lower = m.toLowerCase().trim();
+                if (!seen.has(lower)) {
+                    seen.add(lower);
+                    uniqueList.push(lower);
+                } else {
+                    dupes++;
+                }
+            }
+
+            document.getElementById('emailUniqueCount').textContent = uniqueList.length;
+            document.getElementById('emailDupesCount').textContent = dupes;
+
+            let formatted = '';
+            if (emailFormatMode === 'outlook') formatted = uniqueList.join('; ');
+            else if (emailFormatMode === 'gmail') formatted = uniqueList.join(', ');
+            else formatted = uniqueList.join('\n');
+
+            document.getElementById('emailOutputResult').value = formatted;
+        }
+
+        function clearEmailExtractor() {
+            document.getElementById('emailRawInput').value = '';
+            extractEmailsLive();
+        }
+
+        async function copyExtractedEmails() {
+            const out = document.getElementById('emailOutputResult').value;
+            if (!out) {
+                showToast("Nenhum email para copiar.");
+                return;
+            }
+            await navigator.clipboard.writeText(out);
+            showToast("Lista de emails copiada para a área de transferência!");
+        }
+
+        /* =========================================================================
+           4. MINI-APP 3: METEOROLOGIA ANGRA DO HEROÍSMO
+           ========================================================================= */
+        const WMO_PT = {
+            0: 'céu limpo', 1: 'predominantemente limpo', 2: 'parcialmente nublado com períodos de sol',
+            3: 'maioritariamente nublado com períodos de sol', 45: 'nevoeiro', 48: 'nevoeiro gelado',
+            51: 'chuvisco ligeiro', 53: 'chuvisco moderado', 55: 'chuvisco intenso',
+            61: 'chuva fraca', 63: 'chuva moderada', 65: 'chuva forte',
+            80: 'aguaceiros fracos', 81: 'aguaceiros moderados', 82: 'aguaceiros fortes', 95: 'trovoada'
+        };
+        const WMO_SHORT_PT = {
+            0: 'Céu limpo', 1: 'Pouco nublado', 2: 'Parc. nublado', 3: 'Nublado',
+            45: 'Nevoeiro', 48: 'Nevoeiro', 51: 'Chuvisco', 53: 'Chuvisco', 55: 'Chuvisco',
+            61: 'Chuva fraca', 63: 'Chuva', 65: 'Chuva forte', 80: 'Aguaceiros', 81: 'Aguaceiros', 82: 'Aguaceiros', 95: 'Trovoada'
+        };
+
+        function getCardinalFull(angle) {
+            const dirs = ['norte', 'nordeste', 'este', 'sudeste', 'sul', 'sudoeste', 'oeste', 'noroeste'];
+            return dirs[Math.round(angle / 45) % 8];
+        }
+        function getCardinalShort(angle) {
+            const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+            return dirs[Math.round(angle / 45) % 8];
+        }
+
+        async function loadWeatherHub() {
+            const select = document.getElementById('weatherLocationSelect');
+            const [lat, lon] = select.value.split(',');
+            const locName = select.options[select.selectedIndex].text;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m&hourly=wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,precipitation_probability_max&timezone=Atlantic%2FAzores`;
+
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                const { current, daily, hourly } = data;
+
+                const temp = Math.round(current.temperature_2m);
+                const apparent = Math.round(current.apparent_temperature);
+                const tMin = Math.round(daily.temperature_2m_min[0]);
+                const tMax = Math.round(daily.temperature_2m_max[0]);
+                const rain = daily.precipitation_probability_max[0] ?? 0;
+                const desc = WMO_PT[current.weather_code] || 'tempo variável';
+
+                document.getElementById('wCurrentTemp').textContent = `${temp}°C`;
+                document.getElementById('wMinMaxTemp').textContent = `Máx: ${tMax}° • Mín: ${tMin}°`;
+                document.getElementById('wCurrentDesc').textContent = desc.charAt(0).toUpperCase() + desc.slice(1);
+                document.getElementById('wApparentTemp').textContent = `Sensação térmica: ${apparent}°C`;
+                document.getElementById('wRainProb').textContent = `${rain}%`;
+                document.getElementById('wWindInfo').textContent = `${Math.round(current.wind_speed_10m)} km/h ${getCardinalShort(current.wind_direction_10m)}`;
+
+                // Resumo em Português
+                const todayWinds = hourly.wind_speed_10m.slice(0, 24);
+                const windMin = Math.round(Math.min(...todayWinds));
+                const windMax = Math.round(Math.max(...todayWinds));
+                const eveningWind = Math.round(hourly.wind_speed_10m[18] ?? current.wind_speed_10m);
+                const afternoonWind = Math.round(hourly.wind_speed_10m[14] ?? current.wind_speed_10m);
+
+                const dirCurrent = getCardinalFull(current.wind_direction_10m);
+                const dirEvening = getCardinalFull(hourly.wind_direction_10m[18] ?? current.wind_direction_10m);
+                const dirPhrase = dirCurrent === dirEvening ? `de ${dirCurrent}` : `de ${dirCurrent} a ${dirEvening}`;
+
+                const windTrend = eveningWind < afternoonWind - 3
+                    ? ', perdendo intensidade ao final da tarde.'
+                    : eveningWind > afternoonWind + 4
+                        ? ', intensificando-se ao final da tarde.'
+                        : ', mantendo-se estável ao longo do dia.';
+
+                const windStrength = windMax < 15 ? 'fraco' : windMax < 35 ? 'moderado' : windMax < 50 ? 'moderado a forte' : 'forte';
+                const generalRainNote = rain <= 25 ? 'sem chuva significativa esperada' : rain <= 55 ? 'com possibilidade de alguns aguaceiros' : 'com períodos de chuva previstos';
+                const rainPhrase = rain <= 20
+                    ? `Probabilidade baixa de chuva (cerca de ${rain}% ao longo do dia).`
+                    : rain <= 50
+                        ? `Possibilidade de aguaceiros dispersos (cerca de ${rain}% ao longo do dia).`
+                        : `Probabilidade elevada de chuva (cerca de ${rain}% ao longo do dia).`;
+
+                const condDesc = WMO_PT[daily.weather_code[0]] || desc;
+                document.getElementById('wSummaryText').value =
+`A previsão para ${locName} indica um dia ${condDesc}, ${generalRainNote}.
+- Temperatura. Máxima de ${tMax} °C e mínima de ${tMin} °C (neste momento estão cerca de ${temp} °C, com sensação térmica de ${apparent} °C).
+- Precipitação. ${rainPhrase}
+- Vento. Sopra ${windStrength} ${dirPhrase} (entre ${windMin} a ${windMax} km/h)${windTrend}`;
+
+                // 7 dias
+                const dailyBox = document.getElementById('wDailyContainer');
+                const daysShort = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+                dailyBox.innerHTML = '';
+                for (let i = 0; i < daily.time.length; i++) {
+                    const dObj = new Date(daily.time[i] + 'T12:00:00');
+                    const dLabel = i === 0 ? 'Hoje' : i === 1 ? 'Amanhã' : `${daysShort[dObj.getDay()]} ${String(dObj.getDate()).padStart(2, '0')}`;
+                    const cShort = WMO_SHORT_PT[daily.weather_code[i]] || 'Variável';
+                    const rProb = daily.precipitation_probability_max[i] ?? 0;
+                    const wMax = daily.wind_speed_10m_max ? Math.round(daily.wind_speed_10m_max[i]) : '--';
+
+                    dailyBox.innerHTML += `
+                        <div class="py-2.5 flex items-center justify-between text-xs sm:text-sm">
+                            <span class="font-bold w-24 text-slate-800 dark:text-slate-200">${dLabel}</span>
+                            <span class="flex-1 text-slate-600 dark:text-slate-400">${cShort}</span>
+                            <span class="w-20 text-right text-slate-500">${wMax} km/h</span>
+                            <span class="w-14 text-right text-sky-500 font-medium">${rProb > 0 ? rProb + '%' : ''}</span>
+                            <span class="w-24 text-right font-bold text-slate-900 dark:text-white">${Math.round(daily.temperature_2m_min[i])}° / ${Math.round(daily.temperature_2m_max[i])}°</span>
+                        </div>
+                    `;
+                }
+            } catch (e) {
+                document.getElementById('wSummaryText').value = 'Erro ao obter dados meteorológicos.';
+            }
+        }
+
+        async function copyWeatherSummary() {
+            const txt = document.getElementById('wSummaryText').value;
+            if (!txt) return;
+            await navigator.clipboard.writeText(txt);
+            showToast("Resumo meteorológico copiado!");
+        }
+
+        /* =========================================================================
+           5. MINI-APP 4: AI REVIEW RESPONDER
+           ========================================================================= */
+        function detectReviewLanguage(text) {
+            const t = text.toLowerCase();
+            if (/\b(obrigado|obrigada|pequeno-almoço|quarto|funcionários|localização|estadia|excelente)\b/.test(t)) return 'pt';
+            if (/\b(grazie|colazione|camera|personale|posizione|soggiorno|ottimo|pulizia)\b/.test(t)) return 'it';
+            if (/\b(gracias|desayuno|habitación|personal|ubicación|estancia|excelente)\b/.test(t)) return 'es';
+            if (/\b(merci|petit-déjeuner|chambre|personnel|emplacement|séjour)\b/.test(t)) return 'fr';
+            return 'en';
+        }
+
+        function detectReviewSentiment(text) {
+            const t = text.toLowerCase();
+            const negWords = /(bad|poor|dirty|noise|noisy|cold|problem|terrible|worst|rude|ruim|sujo|barulho|frio|problema|péssimo|sporco|rumore|freddo|pessimo|malo|sucio|ruido)/;
+            const posWords = /(amazing|wonderful|great|excellent|perfect|friendly|clean|lovely|best|excelente|maravilhoso|perfeito|simpáticos|limpo|ótima|ottimo|perfetto|gentile|pulito|fantastico)/;
+            if (negWords.test(t) && posWords.test(t)) return 'mixed';
+            if (negWords.test(t)) return 'negative';
+            return 'positive';
+        }
+
+        function generateHotelReviewReply() {
+            const guest = document.getElementById('revGuestName').value.trim();
+            const reviewText = document.getElementById('revInputText').value.trim();
+            if (!reviewText) {
+                showToast("Cole primeiro a avaliação do hóspede.");
+                return;
+            }
+
+            let lang = document.getElementById('revLang').value;
+            if (lang === 'auto') lang = detectReviewLanguage(reviewText);
+
+            let sentiment = document.getElementById('revSentiment').value;
+            if (sentiment === 'auto') sentiment = detectReviewSentiment(reviewText);
+
+            const t = reviewText.toLowerCase();
+            const mentionsBreakfast = /(breakfast|pequeno-almoço|colazione|desayuno|petit-déjeuner)/.test(t);
+            const mentionsStaff = /(staff|team|equipa|funcionários|personale|personal|personnel)/.test(t);
+            const mentionsLocation = /(location|localização|centro|center|posizione|ubicación|emplacement)/.test(t);
+
+            const templates = {
+                pt: {
+                    positive: `Caro(a) ${guest || 'Hóspede'},\n\nMuito obrigado por partilhar a sua avaliação sobre a sua recente estadia no Boutique Hotel Teatro. Ficamos imensamente satisfeitos por saber que apreciou a sua experiência connosco${mentionsLocation ? ', em especial a nossa localização privilegiada no coração de Angra do Heroísmo' : ''}${mentionsBreakfast ? ' e o nosso pequeno-almoço' : ''}.\n\n${mentionsStaff ? 'Partilharemos com todo o gosto as suas amáveis palavras com toda a nossa equipa, que trabalha diariamente para proporcionar um acolhimento memorável.\n\n' : ''}Será um enorme prazer voltar a recebê-lo(a) numa próxima visita à Ilha Terceira.\n\nCom os melhores cumprimentos,\nA Equipa do Boutique Hotel Teatro`,
+                    mixed: `Caro(a) ${guest || 'Hóspede'},\n\nAgradecemos o tempo dedicado a avaliar a sua estadia no Boutique Hotel Teatro. Ficamos satisfeitos por saber que apreciou vários aspetos da sua visita, e agradecemos igualmente os seus comentários construtivos, que já partilhámos com a nossa equipa para continuarmos a aperfeiçoar os nossos serviços.\n\nEsperamos ter a oportunidade de o(a) receber novamente em Angra do Heroísmo para uma experiência ainda mais completa.\n\nCom os melhores cumprimentos,\nA Direção — Boutique Hotel Teatro`,
+                    negative: `Caro(a) ${guest || 'Hóspede'},\n\nAgradecemos o seu feedback sobre a sua estadia no Boutique Hotel Teatro. Lamentamos sinceramente que a sua experiência não tenha correspondido totalmente às suas expectativas.\n\nLevamos cada comentário com a máxima atenção e já estamos a analisar internamente os pontos mencionados para garantir que situações semelhantes não se repitam. Esperamos poder voltar a recebê-lo(a) no futuro e demonstrar o verdadeiro padrão de hospitalidade do nosso hotel.\n\nCom os melhores cumprimentos,\nA Direção — Boutique Hotel Teatro`
+                },
+                en: {
+                    positive: `Dear ${guest || 'Guest'},\n\nThank you very much for taking the time to share your wonderful review following your stay at Boutique Hotel Teatro. We are delighted to know that you enjoyed your time with us${mentionsLocation ? ', especially our central location in Angra do Heroísmo' : ''}${mentionsBreakfast ? ' and our breakfast selection' : ''}.\n\n${mentionsStaff ? 'We will gladly share your kind words with our entire team, as they are a great source of motivation.\n\n' : ''}We look forward to welcoming you back on your next visit to Terceira Island.\n\nWarm regards,\nThe Boutique Hotel Teatro Team`,
+                    mixed: `Dear ${guest || 'Guest'},\n\nThank you for sharing your feedback about your stay at Boutique Hotel Teatro. We are pleased that you enjoyed parts of your visit, and we truly value your constructive remarks, which help us continuously improve our guest experience.\n\nWe hope to have the pleasure of welcoming you back to Angra do Heroísmo in the future.\n\nKind regards,\nManagement — Boutique Hotel Teatro`,
+                    negative: `Dear ${guest || 'Guest'},\n\nThank you for taking the time to review your stay at Boutique Hotel Teatro. We sincerely regret that your experience did not meet your expectations.\n\nPlease rest assured that we take your comments very seriously and have shared them with our team to address the issues raised. We hope you will give us another opportunity to welcome you back and provide you with the high standard of hospitality we strive for.\n\nSincerely,\nManagement — Boutique Hotel Teatro`
+                },
+                it: {
+                    positive: `Gentile ${guest || 'Ospite'},\n\nLa ringraziamo di cuore per aver condiviso la sua splendida recensione sul suo soggiorno presso il Boutique Hotel Teatro. Siamo lieti che abbia apprezzato la sua esperienza con noi${mentionsLocation ? ', in particolare la nostra posizione centrale ad Angra do Heroísmo' : ''}${mentionsBreakfast ? ' e la nostra colazione' : ''}.\n\n${mentionsStaff ? 'Condivideremo con grande piacere le sue parole con tutto il nostro team.\n\n' : ''}Speriamo di poterla accogliere nuovamente molto presto sull'Isola di Terceira.\n\nCordiali saluti,\nIl Team del Boutique Hotel Teatro`,
+                    mixed: `Gentile ${guest || 'Ospite'},\n\nLa ringraziamo per aver dedicato del tempo a recensire il suo soggiorno al Boutique Hotel Teatro. Siamo felici che abbia apprezzato diversi aspetti della struttura e facciamo tesoro dei suoi preziosi suggerimenti per migliorare ulteriormente i nostri servizi.\n\nSperiamo di riaverla presto nostro ospite ad Angra do Heroísmo.\n\nCordiali saluti,\nLa Direzione — Boutique Hotel Teatro`,
+                    negative: `Gentile ${guest || 'Ospite'},\n\nLa ringraziamo per il suo riscontro sul soggiorno presso il Boutique Hotel Teatro. Ci dispiace sinceramente che la sua esperienza non sia stata all'altezza delle sue aspettative.\n\nPrendiamo molto seriamente ogni segnalazione e stiamo già intervenendo sui punti da lei evidenziati. Ci auguriamo di poterla accogliere nuovamente in futuro per offrirle un soggiorno pienamente soddisfacente.\n\nCordiali saluti,\nLa Direzione — Boutique Hotel Teatro`
+                },
+                es: {
+                    positive: `Estimado/a ${guest || 'Huésped'},\n\nMuchas gracias por compartir su excelente valoración tras su estancia en el Boutique Hotel Teatro. Nos alegra saber que disfrutó de su visita${mentionsLocation ? ', especialmente de nuestra ubicación en Angra do Heroísmo' : ''}${mentionsBreakfast ? ' y de nuestro desayuno' : ''}.\n\nSerá un verdadero placer volver a darle la bienvenida en su próximo viaje a la Isla Terceira.\n\nAtentamente,\nEl Equipo de Boutique Hotel Teatro`,
+                    mixed: `Estimado/a ${guest || 'Huésped'},\n\nGracias por compartir su opinión sobre su estancia en el Boutique Hotel Teatro. Agradecemos tanto sus palabras positivas como sus sugerencias de mejora, que ya hemos trasladado a nuestro equipo.\n\nEsperamos volver a recibirle pronto.\n\nAtentamente,\nLa Dirección — Boutique Hotel Teatro`,
+                    negative: `Estimado/a ${guest || 'Huésped'},\n\nGracias por hacernos llegar sus comentarios sobre su estancia en el Boutique Hotel Teatro. Lamentamos sinceramente que su experiencia no haya cumplido con sus expectativas.\n\nEstamos revisando internamente lo ocurrido para seguir mejorando. Esperamos tener la oportunidad de recibirle nuevamente en el futuro.\n\nAtentamente,\nLa Dirección — Boutique Hotel Teatro`
+                },
+                fr: {
+                    positive: `Cher/Chère ${guest || 'Client(e)'},\n\nUn grand merci d'avoir partagé votre avis suite à votre séjour au Boutique Hotel Teatro. Nous sommes ravis que vous ayez apprécié votre expérience parmi nous${mentionsLocation ? ', notamment notre emplacement au cœur d\'Angra do Heroísmo' : ''}.\n\nCe sera un plaisir de vous accueillir à nouveau sur l'île de Terceira.\n\nCordialement,\nL'Équipe du Boutique Hotel Teatro`,
+                    mixed: `Cher/Chère ${guest || 'Client(e)'},\n\nMerci d'avoir pris le temps d'évaluer votre séjour au Boutique Hotel Teatro. Nous prenons bonne note de vos remarques constructives afin d'améliorer continuellement nos services.\n\nAu plaisir de vous revoir prochainement.\n\nCordialement,\nLa Direction — Boutique Hotel Teatro`,
+                    negative: `Cher/Chère ${guest || 'Client(e)'},\n\nNous vous remercions pour votre retour concernant votre séjour au Boutique Hotel Teatro et regrettons sincèrement que celui-ci n'ait pas été à la hauteur de vos attentes.\n\nSoyez assuré(e) que vos remarques ont été prises en compte avec la plus grande attention.\n\nCordialement,\nLa Direction — Boutique Hotel Teatro`
+                }
+            };
+
+            const reply = (templates[lang] || templates.pt)[sentiment] || templates.pt.positive;
+            document.getElementById('revOutputText').value = reply;
+        }
+
+        async function copyReviewReply() {
+            const txt = document.getElementById('revOutputText').value;
+            if (!txt) return;
+            await navigator.clipboard.writeText(txt);
+            showToast("Resposta copiada para a área de transferência!");
+        }
+
+        /* =========================================================================
+           6. SEGUNDA PÁGINA: DIGITAL HUB (SITES & WEB APPS DO FICHEIRO ANEXADO)
+           ========================================================================= */
+        const DEFAULT_PROJECTS = [
+            {
+                id: 'proj-1',
+                title: 'Boutique Hotel Teatro — Site Oficial',
+                category: 'Sites Web',
+                url: 'https://boutiquehotelteatro.example.pt',
+                description: 'Site oficial da unidade hoteleira com apresentação das suítes, galeria fotográfica imersiva e motor de reservas diretas.',
+                tags: ['Hotelaria', 'Reservas', 'Luxury UI'],
+                theme: 'amber',
+                image: ''
+            },
+            {
+                id: 'proj-2',
+                title: 'Meteorologia Angra — Web App',
+                category: 'Web App',
+                url: 'https://boutiquehotelteatro.github.io/meteo/',
+                description: 'Aplicação web meteorológica oficial do Boutique Hotel Teatro para Angra do Heroísmo e microclimas da Ilha Terceira.',
+                tags: ['Meteorologia', 'Açores', 'Web App'],
+                theme: 'sky',
+                image: ''
+            },
+            {
+                id: 'proj-3',
+                title: 'Gestão de Stock Integrada',
+                category: 'Web App',
+                url: 'https://analytics.boutiquehotelteatro.example.pt',
+                description: 'Painel de controlo operacional para gestão de inventário de Bar, Cozinha e Housekeeping com sincronização Cloud.',
+                tags: ['Inventário', 'Cloud', 'Operações'],
+                theme: 'emerald',
+                image: ''
+            }
+        ];
+
+        let projects = [];
+        let livePreviewIds = new Set();
+
         function loadProjects() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
@@ -367,7 +1450,7 @@
                 sky: { bg: 'from-sky-500/15 via-blue-500/10 to-indigo-500/15', accent: 'bg-sky-600', pill: 'bg-sky-500/20 text-sky-700 dark:text-sky-300', bar: 'bg-sky-400/40' },
                 rose: { bg: 'from-rose-500/15 via-pink-500/10 to-fuchsia-500/15', accent: 'bg-rose-600', pill: 'bg-rose-500/20 text-rose-700 dark:text-rose-300', bar: 'bg-rose-400/40' }
             };
-            const p = palettes[project.theme] || palettes.indigo;
+            const p = palettes[project.theme] || palettes.amber;
 
             if (project.category === 'Web App') {
                 return `
@@ -404,33 +1487,6 @@
                 `;
             }
 
-            if (project.category === 'Ferramenta') {
-                return `
-                    <div class="w-full h-full bg-gradient-to-br ${p.bg} p-4 flex flex-col justify-between select-none">
-                        <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white/90 dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 shadow-sm">
-                                ⚡ ${escapeHtml(project.title)}
-                            </span>
-                            <div class="flex gap-1">
-                                <span class="w-6 h-5 rounded bg-white/80 dark:bg-slate-800/80"></span>
-                                <span class="w-10 h-5 rounded ${p.accent}"></span>
-                            </div>
-                        </div>
-                        <div class="bg-white/90 dark:bg-slate-900/90 rounded-xl p-3 shadow-sm border border-white/50 dark:border-slate-700/50 space-y-2">
-                            <div class="flex items-center gap-2">
-                                <div class="w-3 h-3 rounded-full ${p.accent}"></div>
-                                <div class="h-2 w-1/2 rounded bg-slate-200 dark:bg-slate-700"></div>
-                            </div>
-                            <div class="grid grid-cols-3 gap-2 pt-1">
-                                <div class="h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700"></div>
-                                <div class="h-10 rounded-lg ${p.bg} border border-indigo-300/30"></div>
-                                <div class="h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700"></div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-
             return `
                 <div class="w-full h-full bg-gradient-to-br ${p.bg} p-4 flex flex-col justify-between select-none">
                     <div class="flex items-center justify-between px-2">
@@ -442,7 +1498,7 @@
                         </div>
                     </div>
                     <div class="bg-white/85 dark:bg-slate-800/85 backdrop-blur-sm rounded-2xl p-4 text-center shadow-sm my-auto">
-                        <div class="inline-block px-2 py-0.5 rounded-full text-[9px] font-semibold ${p.pill} mb-1.5">SITE WEB</div>
+                        <div class="inline-block px-2 py-0.5 rounded-full text-[9px] font-semibold ${p.pill} mb-1.5">${escapeHtml(project.category.toUpperCase())}</div>
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">${escapeHtml(project.title)}</div>
                         <div class="w-2/3 h-1.5 rounded bg-slate-200 dark:bg-slate-700 mx-auto mt-2"></div>
                         <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg ${p.accent} text-white text-[10px] font-medium">
@@ -473,7 +1529,7 @@
                 if (isLive) {
                     previewContent = `<iframe src="${escapeHtml(project.url)}" title="Pré-visualização ${escapeHtml(project.title)}" class="w-full h-full border-0 bg-white" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>`;
                 } else if (project.image) {
-                    previewContent = `<img src="${escapeHtml(project.image)}" alt="Pré-visualização ${escapeHtml(project.title)}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.parentElement.innerHTML=generateMockupFallback('${project.id}');">`;
+                    previewContent = `<img src="${escapeHtml(project.image)}" alt="Pré-visualização ${escapeHtml(project.title)}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">`;
                 } else {
                     previewContent = `<div class="w-full h-full group-hover:scale-[1.03] transition-transform duration-500">${generateMockupHTML(project)}</div>`;
                 }
@@ -543,11 +1599,6 @@
             lucide.createIcons();
         }
 
-        function generateMockupFallback(id) {
-            const proj = projects.find(p => p.id === id);
-            return proj ? generateMockupHTML(proj) : '';
-        }
-
         function openProjectModal(id = null) {
             const modal = document.getElementById('projectModal');
             const form = document.getElementById('projectForm');
@@ -590,7 +1641,6 @@
             const description = document.getElementById('projDesc').value.trim();
             const tagsRaw = document.getElementById('projTags').value;
             const image = document.getElementById('projImage').value.trim();
-
             const tags = tagsRaw.split(',').map(t => t.trim()).filter(Boolean);
 
             if (id) {
@@ -602,11 +1652,7 @@
             } else {
                 projects.unshift({
                     id: 'proj-' + Date.now(),
-                    title,
-                    category,
-                    theme,
-                    url,
-                    description,
+                    title, category, theme, url, description,
                     tags: tags.length ? tags : [category],
                     image
                 });
@@ -652,35 +1698,13 @@
                 /const DEFAULT_PROJECTS = \[[\s\S]*?\];/,
                 `const DEFAULT_PROJECTS = ${JSON.stringify(projects, null, 4)};`
             );
-            const blob = new Blob(['<!DOCTYPE html>
-' + updatedDoc], { type: 'text/html;charset=utf-8' });
+            const blob = new Blob(['<!DOCTYPE html>\n' + updatedDoc], { type: 'text/html;charset=utf-8' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
-            link.download = 'boutique-hotel-teatro-hub.html';
+            link.download = 'BHT-Suite-Digital-Hub.html';
             link.click();
             URL.revokeObjectURL(link.href);
             showToast('Ficheiro HTML transferido');
-        }
-
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        let toastTimer;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastMessage').textContent = msg;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2800);
         }
     </script>
 </body>
