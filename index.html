@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt" class="scroll-smooth dark">
+<html lang="pt" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +9,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- DOCX Generator & Tesseract OCR -->
@@ -21,17 +21,42 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Poppins', 'sans-serif'],
+                        display: ['Lora', 'serif'],
+                        script: ['Dancing Script', 'cursive'],
                     },
                     colors: {
+                        amber: {
+                            50: '#fff4ee',
+                            100: '#ffe5d8',
+                            200: '#f7c5ad',
+                            300: '#eaa17f',
+                            400: '#df835d',
+                            500: '#d66f49',
+                            600: '#c65b36',
+                            700: '#a94a2d',
+                            800: '#873e29',
+                            900: '#693522',
+                        },
+                        yellow: {
+                            50: '#fff4ee',
+                            100: '#ffe5d8',
+                            200: '#f7c5ad',
+                            300: '#eaa17f',
+                            400: '#df835d',
+                            500: '#d66f49',
+                            600: '#c65b36',
+                            700: '#a94a2d',
+                            800: '#873e29',
+                            900: '#693522',
+                        },
                         brand: {
-                            50: '#fbf8f1',
-                            100: '#f5eedc',
-                            400: '#e2be6b',
-                            500: '#c9a24b',
-                            600: '#b08936',
-                            700: '#8e6c28',
+                            50: '#fff4ee',
+                            100: '#ffe5d8',
+                            400: '#df835d',
+                            500: '#d66f49',
+                            600: '#c65b36',
+                            700: '#a94a2d',
                         }
                     }
                 }
@@ -41,6 +66,111 @@
     <style>
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body.bg-slate-50 {
+            background: #fff4ee;
+            color: #49352c;
+            font-family: 'Poppins', sans-serif;
+        }
+        .rounded-3xl { border-radius: 1.75rem; }
+        .rounded-2xl { border-radius: 1.25rem; }
+        nav {
+            box-shadow: 0 4px 24px rgb(105 53 34 / 5%);
+        }
+        .tool-tab-btn {
+            min-height: 3.75rem;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            white-space: normal;
+            text-align: left;
+            padding: .65rem .8rem;
+            border: 1px solid #f0ded2;
+            border-radius: 1rem;
+            background: #fffaf7;
+            color: #71584b;
+            font-size: .75rem;
+            transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+        }
+        .tool-panel { min-width: 0; }
+        #pageTools .tool-panel button {
+            max-width: 100%;
+            white-space: normal;
+        }
+        #pageTools .tool-panel button > span {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+        #pageTools .tool-panel input,
+        #pageTools .tool-panel select,
+        #pageTools .tool-panel textarea {
+            min-width: 0;
+            max-width: 100%;
+        }
+        .tool-tab-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgb(105 53 34 / 8%);
+        }
+        .tool-tab-btn > svg {
+            width: 1.8rem;
+            height: 1.8rem;
+            padding: .4rem;
+            flex: 0 0 auto;
+            border-radius: .6rem;
+            background: #fff0e7;
+            color: #c65b36;
+        }
+        .tool-tab-btn[aria-current="page"] {
+            border-color: #d66f49;
+            background: #d66f49;
+            color: #fffaf7;
+            box-shadow: 0 10px 24px rgb(198 91 54 / 18%);
+        }
+        .tool-tab-btn[aria-current="page"] > svg {
+            background: rgb(255 255 255 / 18%);
+            color: #fff;
+        }
+        #wDailyHorizontalRow > button {
+            flex: 1 0 3.25rem;
+            scroll-snap-align: start;
+        }
+        html.dark .tool-tab-btn:not([aria-current="page"]) {
+            background: #1f2937;
+            border-color: #374151;
+            color: #e5e7eb;
+        }
+        html.dark .tool-tab-btn[aria-current="page"] {
+            background: #c65b36;
+            border-color: #df835d;
+        }
+        #pageHub > header h1 {
+            color: #39271f;
+        }
+        #pageHub > header > div {
+            background: #fffaf7;
+            border-color: #f0ded2;
+            box-shadow: 0 12px 36px rgb(105 53 34 / 5%);
+        }
+        #pageHub > main, #pageTools > main {
+            padding-top: 2rem;
+        }
+        body > footer.bg-white {
+            background: #30221d;
+            border-color: #49352c;
+        }
+        body > footer.bg-white p, body > footer.bg-white button {
+            color: #ead9cf;
+        }
+        html.dark body { background: #101010; color: #f8fafc; }
+        html.dark nav { box-shadow: 0 2px 14px rgb(0 0 0 / 18%); }
+        @media (max-width: 640px) {
+            #pageTools > main, #pageHub > main { padding-top: 1.25rem; }
+            .tool-tab-btn { min-height: 3.25rem; padding: .55rem .6rem; font-size: .68rem; }
+            #pageTools .tool-panel > div.rounded-3xl { padding: 1rem; }
+            #toolPanel-weather > div { padding: .75rem; }
+            #pageTools .tool-panel h2 { font-size: 1.05rem; line-height: 1.35; }
+            #toolPanel-weather #wCurrentTemp { font-size: 2.5rem; }
+            #wDailyHorizontalRow { scroll-snap-type: x proximity; }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased min-h-screen flex flex-col">
@@ -51,7 +181,7 @@
             <!-- Brand / Logo -->
             <div class="flex items-center gap-3 shrink-0">
                 <div class="w-9 h-9 rounded-xl bg-neutral-950 border border-amber-500/40 flex items-center justify-center p-1 shadow-md shadow-amber-500/10 overflow-hidden">
-                    <img id="navLogoImg" src="BHT_Gold_400x-100-removebg-preview.jpg" alt="Logótipo Boutique Hotel Teatro" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <img id="navLogoImg" src="BHT_Gold_400x-100-removebg-preview.png" alt="Logótipo Boutique Hotel Teatro" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
                     <span class="hidden font-display font-bold text-xs text-amber-400">BHT</span>
                 </div>
                 <div class="hidden sm:block">
@@ -91,56 +221,60 @@
     </nav>
 
     <!-- ===================================================================== -->
-    <!-- PÁGINA 1: FERRAMENTAS OPERACIONAIS (4 MINI-APPS INTEGRADAS)           -->
+    <!-- PÁGINA 1: FERRAMENTAS OPERACIONAIS (5 MINI-APPS INTEGRADAS)           -->
     <!-- ===================================================================== -->
     <div id="pageTools" class="flex-1 w-full">
         <!-- Mini-Apps Sub-Navigation -->
-        <div class="bg-white dark:bg-slate-900/60 border-b border-slate-200/80 dark:border-slate-800/80">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
-                <button onclick="switchToolTab('breakfast')" id="tabBtn-breakfast" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
-                    <i data-lucide="coffee" class="w-4 h-4"></i>
-                    <span>Folha de Pequenos-almoços</span>
+        <section id="toolNavigation" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-3 w-full">
+            <div class="text-center mb-6">
+                <span class="font-script text-2xl text-amber-600">Sempre à mão</span>
+                <h2 class="font-display text-2xl sm:text-3xl text-slate-900 mt-1">Ferramentas da suite</h2>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                <button onclick="switchToolTab('breakfast')" id="tabBtn-breakfast" aria-current="page" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-amber-500/15 text-amber-700 border border-amber-500/30">
+                    <i data-lucide="coffee"></i>
+                    <span>Breakfast</span>
                 </button>
-                <button onclick="switchToolTab('email')" id="tabBtn-email" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent">
-                    <i data-lucide="mail" class="w-4 h-4"></i>
+                <button onclick="switchToolTab('email')" id="tabBtn-email" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 text-slate-600 border border-transparent">
+                    <i data-lucide="mail"></i>
                     <span>Extrator de Emails</span>
                 </button>
-                <button onclick="switchToolTab('weather')" id="tabBtn-weather" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent">
-                    <i data-lucide="sun" class="w-4 h-4"></i>
+                <button onclick="switchToolTab('weather')" id="tabBtn-weather" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 text-slate-600 border border-transparent">
+                    <i data-lucide="sun"></i>
                     <span>Meteorologia Angra</span>
                 </button>
-                <button onclick="switchToolTab('review')" id="tabBtn-review" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent">
-                    <i data-lucide="star" class="w-4 h-4"></i>
+                <button onclick="switchToolTab('review')" id="tabBtn-review" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 text-slate-600 border border-transparent">
+                    <i data-lucide="star"></i>
                     <span>AI Review Responder</span>
                 </button>
-                <button onclick="switchToolTab('events')" id="tabBtn-events" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent">
-                    <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                <button onclick="switchToolTab('events')" id="tabBtn-events" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 text-slate-600 border border-transparent">
+                    <i data-lucide="calendar-days"></i>
                     <span>Eventos Terceira</span>
                 </button>
             </div>
-        </div>
+        </section>
 
         <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
             <!-- MINI-APP 1: FOLHA DE PEQUENOS-ALMOÇOS -->
-            <section id="toolPanel-breakfast" class="tool-panel max-w-2xl mx-auto space-y-6">
+            <section id="toolPanel-breakfast" class="tool-panel w-full max-w-3xl mx-auto">
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
-                        <div class="flex items-center gap-3">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+                        <div class="flex min-w-0 items-center gap-3">
                             <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-amber-400">
                                 <i data-lucide="coffee" class="w-5 h-5"></i>
                             </div>
-                            <div>
+                            <div class="min-w-0">
                                 <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Folha de Pequenos-almoços</h2>
                                 <p class="text-xs text-slate-500 dark:text-slate-400">Cole o screenshot do relatório (Saídas + In House) ou adicione quartos manualmente.</p>
                             </div>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="pasteBreakfastClipboard()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-white font-semibold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition-all">
+                        <div class="flex flex-wrap items-center gap-2 lg:justify-end">
+                            <button onclick="pasteBreakfastClipboard()" class="w-full sm:w-auto justify-center px-3 sm:px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-white font-semibold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition-all">
                                 <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
                                 <span>Colar Screenshot (Ctrl + V)</span>
                             </button>
-                            <button onclick="document.getElementById('bfFileInput').click()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm transition-colors">
+                            <button onclick="document.getElementById('bfFileInput').click()" class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm transition-colors">
                                 Ficheiro...
                             </button>
                             <input type="file" id="bfFileInput" accept="image/*" class="hidden" onchange="handleBfFileUpload(event)">
@@ -174,10 +308,10 @@
                     </div>
 
                     <!-- Adicionar Quarto Manualmente -->
-                    <div class="flex flex-wrap sm:flex-nowrap gap-2 mb-6">
-                        <input type="text" id="bfNewRoomNum" placeholder="Nº Quarto (ex: 18)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
-                        <input type="number" id="bfNewRoomPax" placeholder="Pax (ex: 2)" min="1" class="w-28 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
-                        <button onclick="addBfRoomManual()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-semibold text-sm flex items-center gap-1.5 transition-colors">
+                    <div class="grid grid-cols-2 sm:flex gap-2 mb-6">
+                        <input type="text" id="bfNewRoomNum" placeholder="Nº Quarto (ex: 18)" class="col-span-2 min-w-0 sm:col-span-1 sm:flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
+                        <input type="number" id="bfNewRoomPax" placeholder="Pax (ex: 2)" min="1" class="w-full min-w-0 sm:w-36 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
+                        <button onclick="addBfRoomManual()" class="w-full justify-center sm:w-auto px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-semibold text-sm flex items-center gap-1.5 transition-colors">
                             <i data-lucide="plus" class="w-4 h-4"></i>
                             <span>Adicionar</span>
                         </button>
@@ -189,12 +323,12 @@
                             <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Total Pequenos-almoços:</span>
                             <span id="bfTotalPaxLabel" class="font-display font-extrabold text-xl text-amber-600 dark:text-amber-400">0 paxs</span>
                         </div>
-                        <div class="flex items-center gap-3 w-full sm:w-auto">
-                            <button onclick="printBreakfastDirect()" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors">
+                        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                            <button onclick="printBreakfastDirect()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors">
                                 <i data-lucide="printer" class="w-4 h-4"></i>
                                 <span>Imprimir Direto</span>
                             </button>
-                            <button onclick="downloadBreakfastDocx()" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors">
+                            <button onclick="downloadBreakfastDocx()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors">
                                 <i data-lucide="file-text" class="w-4 h-4"></i>
                                 <span>Word (.docx)</span>
                             </button>
@@ -204,9 +338,9 @@
             </section>
 
             <!-- MINI-APP 2: EXTRATOR DE EMAILS (TRADUZIDO EM PORTUGUÊS) -->
-            <section id="toolPanel-email" class="tool-panel hidden max-w-2xl mx-auto space-y-6">
+            <section id="toolPanel-email" class="tool-panel hidden w-full max-w-3xl mx-auto">
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                    <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
                         <div class="flex items-center gap-3">
                             <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
                                 <i data-lucide="mail" class="w-5 h-5"></i>
@@ -216,7 +350,7 @@
                                 <p class="text-xs text-slate-500 dark:text-slate-400">Cole qualquer lista de hóspedes ou texto bruto para extrair e limpar todos os emails automaticamente.</p>
                             </div>
                         </div>
-                        <button onclick="clearEmailExtractor()" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <button onclick="clearEmailExtractor()" class="self-start sm:self-auto shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                             Limpar tudo
                         </button>
                     </div>
@@ -229,7 +363,7 @@
 
                         <!-- Opções de Formato -->
                         <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
                                 <button onclick="setEmailFormat('outlook')" id="fmtBtn-outlook" class="email-fmt-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-600 text-white">
                                     Modo Outlook ( ; )
                                 </button>
@@ -241,7 +375,7 @@
                                 </button>
                             </div>
 
-                            <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
                                 <span><strong id="emailUniqueCount" class="text-amber-600 dark:text-amber-400">0</strong> emails únicos</span>
                                 <span>•</span>
                                 <span><strong id="emailDupesCount">0</strong> duplicados removidos</span>
@@ -264,10 +398,10 @@
             </section>
 
             <!-- MINI-APP 3: METEOROLOGIA ANGRA DO HEROÍSMO (STYLE GOOGLE WEATHER / EXTENSÃO) -->
-            <section id="toolPanel-weather" class="tool-panel hidden flex justify-center">
-                <div class="w-full max-w-4xl bg-[#18191b] text-[#e8eaed] rounded-2xl p-5 border border-[#2d2e30] shadow-2xl font-sans">
+            <section id="toolPanel-weather" class="tool-panel hidden flex w-full justify-center">
+                <div class="w-full max-w-4xl bg-[#18191b] text-[#e8eaed] rounded-2xl p-3 sm:p-5 border border-[#2d2e30] shadow-2xl font-sans">
                     <!-- Header -->
-                    <div class="flex justify-between items-center pb-3.5 mb-4 border-b border-[#2d2e30]">
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 pb-3.5 mb-4 border-b border-[#2d2e30]">
                         <div class="flex items-center gap-2.5">
                             <span class="w-2.5 h-2.5 rounded-full bg-[#facc15] inline-block shrink-0"></span>
                             <div>
@@ -276,8 +410,8 @@
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-2">
-                            <select id="weatherLocationSelect" onchange="loadWeatherHub()" aria-label="Localidade" class="bg-[#202124] text-[#e8eaed] border border-[#3c4043] rounded-lg px-2.5 py-1.5 text-xs font-medium cursor-pointer outline-none focus:border-[#e2be6b]">
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <select id="weatherLocationSelect" onchange="loadWeatherHub()" aria-label="Localidade" class="min-w-0 flex-1 sm:flex-none bg-[#202124] text-[#e8eaed] border border-[#3c4043] rounded-lg px-2.5 py-1.5 text-xs font-medium cursor-pointer outline-none focus:border-[#e2be6b]">
                                 <option value="38.6553,-27.2206">Angra do Heroísmo</option>
                                 <option value="38.6458,-27.2275">Monte Brasil</option>
                                 <option value="38.7294,-27.0603">Praia da Vitória</option>
@@ -291,8 +425,8 @@
                     </div>
 
                     <!-- Top Current Row (Estilo Google Weather) -->
-                    <div class="flex justify-between items-start mb-4">
-                        <div class="flex items-center gap-3.5">
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-3 mb-4">
+                        <div class="flex flex-wrap items-center gap-2 sm:gap-3.5">
                             <div id="wMainIcon" class="w-12 h-12 flex items-center justify-center shrink-0"></div>
                             <div class="flex items-start">
                                 <span id="wCurrentTemp" class="text-[48px] font-normal leading-none tracking-tight text-white">--</span>
@@ -309,7 +443,7 @@
                             </div>
                         </div>
 
-                        <div class="text-right">
+                        <div class="text-left sm:text-right">
                             <div class="text-[18px] font-normal text-[#e8eaed] leading-tight">Meteorologia</div>
                             <div id="wDayTime" class="text-[12px] text-[#9aa0a6] mt-0.5">--</div>
                             <div id="wCurrentDesc" class="text-[12px] text-[#9aa0a6]">--</div>
@@ -326,13 +460,13 @@
                     </div>
 
                     <!-- Gráfico Horário SVG -->
-                    <div class="mb-4 select-none">
+                    <div class="mb-4 select-none overflow-hidden">
                         <svg id="wHourlyChartSvg" viewBox="0 0 480 86" class="w-full h-[86px] overflow-visible"></svg>
-                        <div id="wHourlyTimesRow" class="grid grid-cols-8 text-center text-[10.5px] text-[#9aa0a6] mt-1"></div>
+                        <div id="wHourlyTimesRow" class="grid grid-cols-8 text-center text-[9px] sm:text-[10.5px] text-[#9aa0a6] mt-1"></div>
                     </div>
 
                     <!-- Previsão 8 dias horizontal (Segunda a Segunda) -->
-                    <div id="wDailyHorizontalRow" class="grid grid-cols-8 gap-1 mb-4"></div>
+                    <div id="wDailyHorizontalRow" class="flex gap-1 mb-4 overflow-x-auto pb-1"></div>
 
                     <!-- Card Resumo da Previsão (PT) -->
                     <div class="bg-[#202124] border border-[#3c4043] rounded-xl p-2.5">
@@ -351,7 +485,7 @@
             </section>
 
             <!-- MINI-APP 4: AI REVIEW RESPONDER -->
-            <section id="toolPanel-review" class="tool-panel hidden max-w-2xl mx-auto space-y-6">
+            <section id="toolPanel-review" class="tool-panel hidden w-full max-w-4xl mx-auto">
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
                     <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-100 dark:border-slate-800">
                         <div class="flex items-center gap-3">
@@ -365,7 +499,7 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4">
                         <div>
                             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Nome do Hóspede</label>
                             <input type="text" id="revGuestName" placeholder="Auto-detetado ou manual..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-amber-500 outline-none text-sm">
@@ -428,7 +562,7 @@
             </section>
 
             <!-- MINI-APP 5: EVENTOS ILHA TERCEIRA (CONEXÃO A FONTES OFICIAIS) -->
-            <section id="toolPanel-events" class="tool-panel hidden max-w-2xl mx-auto space-y-6">
+            <section id="toolPanel-events" class="tool-panel hidden w-full max-w-3xl mx-auto">
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100 dark:border-slate-800">
                         <div class="flex items-center gap-3">
@@ -447,8 +581,8 @@
                     </div>
 
                     <!-- Barra de Status da Conexão às Fontes -->
-                    <div id="evSourceStatus" class="mb-4 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11.5px] text-slate-600 dark:text-slate-300 flex items-center justify-between gap-2">
-                        <span id="evSourceStatusText">A verificar fontes locais (Explore Terceira, CM Angra, Viral Agenda)...</span>
+                    <div id="evSourceStatus" class="mb-4 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11.5px] text-slate-600 dark:text-slate-300 flex flex-wrap items-center justify-between gap-2">
+                        <span id="evSourceStatusText" class="min-w-0 flex-1">A verificar fontes locais (Explore Terceira, CM Angra, Viral Agenda)...</span>
                         <span id="evCountBadge" class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold text-[11px]">0 eventos</span>
                     </div>
 
@@ -494,7 +628,7 @@
 
                     <!-- Resumo para Hóspedes -->
                     <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
-                        <div class="flex items-center justify-between mb-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                             <label class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sugestão de Eventos (PT) — Pronto a Copiar</label>
                             <button type="button" onclick="copyEventsSummary()" class="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1">
                                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
@@ -523,7 +657,7 @@
                         <!-- Official Gold Crest Logo -->
                         <div class="relative shrink-0 group">
                             <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-neutral-950 p-2 border border-amber-500/40 shadow-xl shadow-black/20 flex items-center justify-center overflow-hidden">
-                                <img id="heroLogoImg" src="BHT_Gold_400x-100-removebg-preview.jpg" alt="Logótipo Boutique Hotel Teatro" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('heroLogoFallback').classList.remove('hidden');">
+                                <img id="heroLogoImg" src="BHT_Gold_400x-100-removebg-preview.png" alt="Logótipo Boutique Hotel Teatro" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('heroLogoFallback').classList.remove('hidden');">
                                 <div id="heroLogoFallback" class="hidden flex flex-col items-center justify-center text-center select-none">
                                     <span class="text-[8px] tracking-[0.2em] text-amber-300/90 uppercase font-semibold">Boutique</span>
                                     <span class="font-display font-extrabold text-2xl bg-gradient-to-b from-amber-200 via-amber-400 to-yellow-600 bg-clip-text text-transparent leading-none my-0.5">TH</span>
@@ -747,9 +881,11 @@
 
             document.querySelectorAll('.tool-tab-btn').forEach(btn => {
                 btn.className = 'tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent';
+                btn.removeAttribute('aria-current');
             });
             const activeBtn = document.getElementById('tabBtn-' + tab);
             activeBtn.className = 'tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30';
+            activeBtn.setAttribute('aria-current', 'page');
             lucide.createIcons();
         }
 
@@ -786,10 +922,10 @@
 
         function initTheme() {
             const savedTheme = localStorage.getItem(THEME_KEY);
-            if (savedTheme === 'light') {
-                document.documentElement.classList.remove('dark');
-            } else {
+            if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
             }
         }
 
