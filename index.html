@@ -2033,12 +2033,42 @@
            ========================================================================= */
         const DEFAULT_PROJECTS = [
             {
-                id: 'proj-1',
-                title: 'Boutique Hotel Teatro — Site Oficial',
+                id: 'proj-1796096925463',
+                title: 'Pontual - Picagem de Ponto',
+                category: 'Web App',
+                theme: 'amber',
+                url: 'https://pontualhotel.vercel.app/',
+                description: 'Uma plataforma única para os turnos e equipas do Boutique Hotel Teatro.',
+                tags: ['Web App'],
+                image: ''
+            },
+            {
+                id: 'proj-1796096865687',
+                title: 'Site Concierge Hotel',
                 category: 'Sites Web',
-                url: 'https://boutiquehotelteatro.example.pt',
-                description: 'Site oficial da unidade hoteleira com apresentação das suítes, galeria fotográfica imersiva e motor de reservas diretas.',
-                tags: ['Hotelaria', 'Reservas', 'Luxury UI'],
+                theme: 'amber',
+                url: 'https://boutiquehotelteatro.github.io/exploreangra/index.html',
+                description: 'Plataforma digital criada para apresentar e gerir serviços de assistência personalizada, conveniência e experiências exclusivas à medida de cada cliente.',
+                tags: ['Sites Web'],
+                image: ''
+            },
+            {
+                id: 'proj-1796096728255',
+                title: 'Booking Rate Manager',
+                category: 'Web App',
+                theme: 'sky',
+                url: 'https://bookingrate.vercel.app/',
+                description: 'Uso de inteligência artificial para otimizar tarifas, recomendar preços personalizados e aumentar a taxa de conversão de reservas na hotelaria.',
+                tags: ['Hotelaria', 'Reserva'],
+                image: ''
+            },
+            {
+                id: 'proj-1',
+                title: 'Boutique Hotel Teatro — Site Historia Oficial',
+                category: 'Sites Web',
+                url: 'https://boutiquehotelteatro.github.io/historia/',
+                description: 'Site oficial da historia deste unidade hoteleira.',
+                tags: ['Hotelaria'],
                 theme: 'amber',
                 image: ''
             },
@@ -2056,10 +2086,10 @@
                 id: 'proj-3',
                 title: 'Gestão de Stock Integrada',
                 category: 'Web App',
-                url: 'https://analytics.boutiquehotelteatro.example.pt',
+                url: 'https://stockbht.vercel.app/',
                 description: 'Painel de controlo operacional para gestão de inventário de Bar, Cozinha e Housekeeping com sincronização Cloud.',
                 tags: ['Inventário', 'Cloud', 'Operações'],
-                theme: 'emerald',
+                theme: 'amber',
                 image: ''
             }
         ];
@@ -2070,14 +2100,28 @@
         function loadProjects() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                projects = raw ? JSON.parse(raw) : [...DEFAULT_PROJECTS];
+                if (raw) {
+                    const storedProjects = JSON.parse(raw);
+                    if (Array.isArray(storedProjects)) {
+                        projects = storedProjects;
+                    } else {
+                        projects = [...DEFAULT_PROJECTS];
+                    }
+                } else {
+                    projects = [...DEFAULT_PROJECTS];
+                }
             } catch (e) {
                 projects = [...DEFAULT_PROJECTS];
             }
+            persistProjects();
         }
 
         function persistProjects() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+            } catch (e) {
+                showToast('Não foi possível guardar no navegador.');
+            }
         }
 
         function resetDemoData() {
